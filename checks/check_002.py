@@ -102,19 +102,7 @@ with sync_playwright() as p:
     pg.evaluate("mcml.noteOff(94)")
     check("pressed" not in pg.evaluate("document.querySelector(`[data-midi='94']`).className"), "noteOff clears pressed")
 
-    # wait mode: right hand, bar 1 onset 0 needs F6 (89)
-    pg.evaluate("mcml.setLoop(1, 12); mcml.setHands('R'); mcml.setWait(true); mcml.seek(1, 0); mcml.play()")
-    time.sleep(1.2)
-    s = pg.evaluate("[mcml.state().bar, mcml.state().onset]")
-    check(s == [1, 0], f"wait mode holds at bar 1 onset 0 until played (got {s})")
-    pg.evaluate("mcml.noteOn(88)")  # wrong key (E6) must not release
-    time.sleep(0.6)
-    check(pg.evaluate("mcml.state().onset") == 0, "wrong key does not advance")
-    pg.evaluate("mcml.noteOff(88); mcml.noteOn(89)")
-    time.sleep(0.8)
-    pg.evaluate("mcml.noteOff(89)")
-    check(pg.evaluate("mcml.state().onset") >= 1, "right key advances")
-    pg.evaluate("mcml.pause()")
+    # Per-note wait mode was replaced by the bar-based wait mode in order 004 (see check_004.py).
 
     check(not errors, f"no console errors ({errors[:3]})")
     b.close()
