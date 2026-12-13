@@ -1,0 +1,2035 @@
+{
+  "meta": {
+    "title": "Merry Christmas Mr Lawrence",
+    "arranger": "張華桔",
+    "part": "Piano",
+    "bars": 12,
+    "time": "12/8",
+    "key_fifths": -5,
+    "tempo_dotted_quarter": 60,
+    "source": "input/score.pdf",
+    "unit": "eighth"
+  },
+  "bars": [
+    {
+      "bar": 1,
+      "page": 1,
+      "system": 1,
+      "bbox": {
+        "page": 1,
+        "x0": 102.31031799316406,
+        "y0": 270.53,
+        "x1": 364.4417419433594,
+        "y1": 393.57
+      },
+      "chords": [
+        {
+          "name": "Gbmaj7",
+          "onset": 0
+        }
+      ],
+      "dynamic": "pp"
+    },
+    {
+      "bar": 2,
+      "page": 1,
+      "system": 1,
+      "bbox": {
+        "page": 1,
+        "x0": 364.4417419433594,
+        "y0": 270.53,
+        "x1": 558.9863891601562,
+        "y1": 393.57
+      },
+      "chords": [
+        {
+          "name": "Ab/Gb",
+          "onset": 0
+        }
+      ],
+      "dynamic": null
+    },
+    {
+      "bar": 3,
+      "page": 1,
+      "system": 2,
+      "bbox": {
+        "page": 1,
+        "x0": 67.74182891845703,
+        "y0": 667.67,
+        "x1": 338.8641662597656,
+        "y1": 775.83
+      },
+      "chords": [
+        {
+          "name": "Fm7",
+          "onset": 0
+        }
+      ],
+      "dynamic": null
+    },
+    {
+      "bar": 4,
+      "page": 1,
+      "system": 2,
+      "bbox": {
+        "page": 1,
+        "x0": 338.8641662597656,
+        "y0": 667.67,
+        "x1": 558.9863891601562,
+        "y1": 775.83
+      },
+      "chords": [
+        {
+          "name": "Bbm7",
+          "onset": 0
+        },
+        {
+          "name": "Db/Ab",
+          "onset": 6
+        }
+      ],
+      "dynamic": null
+    },
+    {
+      "bar": 5,
+      "page": 2,
+      "system": 3,
+      "bbox": {
+        "page": 2,
+        "x0": 67.74182891845703,
+        "y0": 145.75,
+        "x1": 339.7942810058594,
+        "y1": 268.79
+      },
+      "chords": [
+        {
+          "name": "Gbmaj7",
+          "onset": 0
+        }
+      ],
+      "dynamic": "pp"
+    },
+    {
+      "bar": 6,
+      "page": 2,
+      "system": 3,
+      "bbox": {
+        "page": 2,
+        "x0": 339.7942810058594,
+        "y0": 145.75,
+        "x1": 558.9863891601562,
+        "y1": 268.79
+      },
+      "chords": [
+        {
+          "name": "Ab/Gb",
+          "onset": 0
+        }
+      ],
+      "dynamic": null
+    },
+    {
+      "bar": 7,
+      "page": 2,
+      "system": 4,
+      "bbox": {
+        "page": 2,
+        "x0": 67.74182891845703,
+        "y0": 403.06,
+        "x1": 339.7942810058594,
+        "y1": 511.22
+      },
+      "chords": [
+        {
+          "name": "Fm7",
+          "onset": 0
+        }
+      ],
+      "dynamic": null
+    },
+    {
+      "bar": 8,
+      "page": 2,
+      "system": 4,
+      "bbox": {
+        "page": 2,
+        "x0": 339.7942810058594,
+        "y0": 403.06,
+        "x1": 558.9863891601562,
+        "y1": 511.22
+      },
+      "chords": [
+        {
+          "name": "Bbm7",
+          "onset": 0
+        }
+      ],
+      "dynamic": null
+    },
+    {
+      "bar": 9,
+      "page": 2,
+      "system": 5,
+      "bbox": {
+        "page": 2,
+        "x0": 67.74182891845703,
+        "y0": 659.45,
+        "x1": 337.0039978027344,
+        "y1": 790.4
+      },
+      "chords": [
+        {
+          "name": "Gbmaj7",
+          "onset": 0
+        }
+      ],
+      "dynamic": "p"
+    },
+    {
+      "bar": 10,
+      "page": 2,
+      "system": 5,
+      "bbox": {
+        "page": 2,
+        "x0": 337.0039978027344,
+        "y0": 659.45,
+        "x1": 558.9863891601562,
+        "y1": 790.4
+      },
+      "chords": [
+        {
+          "name": "Ab/Gb",
+          "onset": 0
+        }
+      ],
+      "dynamic": null
+    },
+    {
+      "bar": 11,
+      "page": 3,
+      "system": 6,
+      "bbox": {
+        "page": 3,
+        "x0": 67.74182891845703,
+        "y0": 167.45,
+        "x1": 282.7485046386719,
+        "y1": 298.39
+      },
+      "chords": [
+        {
+          "name": "Fm7",
+          "onset": 0
+        }
+      ],
+      "dynamic": null
+    },
+    {
+      "bar": 12,
+      "page": 3,
+      "system": 6,
+      "bbox": {
+        "page": 3,
+        "x0": 282.7485046386719,
+        "y0": 167.45,
+        "x1": 446.75506591796875,
+        "y1": 298.39
+      },
+      "chords": [
+        {
+          "name": "Bbm7",
+          "onset": 0
+        },
+        {
+          "name": "Db/Ab",
+          "onset": 6
+        }
+      ],
+      "dynamic": null
+    }
+  ],
+  "notes": [
+    {
+      "bar": 1,
+      "hand": "R",
+      "onset": 0,
+      "dur": 1,
+      "name": "F6",
+      "midi": 89,
+      "voice": 1
+    },
+    {
+      "bar": 1,
+      "hand": "R",
+      "onset": 1,
+      "dur": 1,
+      "name": "Eb6",
+      "midi": 87,
+      "voice": 1
+    },
+    {
+      "bar": 1,
+      "hand": "R",
+      "onset": 2,
+      "dur": 1,
+      "name": "F6",
+      "midi": 89,
+      "voice": 1
+    },
+    {
+      "bar": 1,
+      "hand": "R",
+      "onset": 3,
+      "dur": 1,
+      "name": "Bb6",
+      "midi": 94,
+      "voice": 1
+    },
+    {
+      "bar": 1,
+      "hand": "R",
+      "onset": 4,
+      "dur": 1,
+      "name": "F6",
+      "midi": 89,
+      "voice": 1
+    },
+    {
+      "bar": 1,
+      "hand": "R",
+      "onset": 5,
+      "dur": 1,
+      "name": "Eb6",
+      "midi": 87,
+      "voice": 1
+    },
+    {
+      "bar": 1,
+      "hand": "R",
+      "onset": 6,
+      "dur": 1,
+      "name": "F6",
+      "midi": 89,
+      "voice": 1
+    },
+    {
+      "bar": 1,
+      "hand": "R",
+      "onset": 7,
+      "dur": 1,
+      "name": "Eb6",
+      "midi": 87,
+      "voice": 1
+    },
+    {
+      "bar": 1,
+      "hand": "R",
+      "onset": 8,
+      "dur": 1,
+      "name": "F6",
+      "midi": 89,
+      "voice": 1
+    },
+    {
+      "bar": 1,
+      "hand": "R",
+      "onset": 9,
+      "dur": 1,
+      "name": "Bb6",
+      "midi": 94,
+      "voice": 1
+    },
+    {
+      "bar": 1,
+      "hand": "R",
+      "onset": 10,
+      "dur": 1,
+      "name": "F6",
+      "midi": 89,
+      "voice": 1
+    },
+    {
+      "bar": 1,
+      "hand": "R",
+      "onset": 11,
+      "dur": 1,
+      "name": "Eb6",
+      "midi": 87,
+      "voice": 1
+    },
+    {
+      "bar": 1,
+      "hand": "L",
+      "onset": 0,
+      "dur": 12,
+      "name": "Ab5",
+      "midi": 80,
+      "voice": 1
+    },
+    {
+      "bar": 1,
+      "hand": "L",
+      "onset": 0,
+      "dur": 12,
+      "name": "Db6",
+      "midi": 85,
+      "voice": 1
+    },
+    {
+      "bar": 1,
+      "hand": "L",
+      "onset": 0,
+      "dur": 12,
+      "name": "Bb5",
+      "midi": 82,
+      "voice": 1
+    },
+    {
+      "bar": 1,
+      "hand": "L",
+      "onset": 0,
+      "dur": 12,
+      "name": "Gb5",
+      "midi": 78,
+      "voice": 1
+    },
+    {
+      "bar": 2,
+      "hand": "R",
+      "onset": 0,
+      "dur": 1,
+      "name": "F6",
+      "midi": 89,
+      "voice": 1
+    },
+    {
+      "bar": 2,
+      "hand": "R",
+      "onset": 1,
+      "dur": 1,
+      "name": "Eb6",
+      "midi": 87,
+      "voice": 1
+    },
+    {
+      "bar": 2,
+      "hand": "R",
+      "onset": 2,
+      "dur": 1,
+      "name": "F6",
+      "midi": 89,
+      "voice": 1
+    },
+    {
+      "bar": 2,
+      "hand": "R",
+      "onset": 3,
+      "dur": 1,
+      "name": "Ab6",
+      "midi": 92,
+      "voice": 1
+    },
+    {
+      "bar": 2,
+      "hand": "R",
+      "onset": 4,
+      "dur": 1,
+      "name": "F6",
+      "midi": 89,
+      "voice": 1
+    },
+    {
+      "bar": 2,
+      "hand": "R",
+      "onset": 5,
+      "dur": 1,
+      "name": "Eb6",
+      "midi": 87,
+      "voice": 1
+    },
+    {
+      "bar": 2,
+      "hand": "R",
+      "onset": 6,
+      "dur": 1,
+      "name": "F6",
+      "midi": 89,
+      "voice": 1
+    },
+    {
+      "bar": 2,
+      "hand": "R",
+      "onset": 7,
+      "dur": 1,
+      "name": "Eb6",
+      "midi": 87,
+      "voice": 1
+    },
+    {
+      "bar": 2,
+      "hand": "R",
+      "onset": 8,
+      "dur": 1,
+      "name": "F6",
+      "midi": 89,
+      "voice": 1
+    },
+    {
+      "bar": 2,
+      "hand": "R",
+      "onset": 9,
+      "dur": 1,
+      "name": "Ab6",
+      "midi": 92,
+      "voice": 1
+    },
+    {
+      "bar": 2,
+      "hand": "R",
+      "onset": 10,
+      "dur": 1,
+      "name": "F6",
+      "midi": 89,
+      "voice": 1
+    },
+    {
+      "bar": 2,
+      "hand": "R",
+      "onset": 11,
+      "dur": 1,
+      "name": "Eb6",
+      "midi": 87,
+      "voice": 1
+    },
+    {
+      "bar": 2,
+      "hand": "L",
+      "onset": 0,
+      "dur": 12,
+      "name": "Gb5",
+      "midi": 78,
+      "voice": 1
+    },
+    {
+      "bar": 2,
+      "hand": "L",
+      "onset": 0,
+      "dur": 12,
+      "name": "C6",
+      "midi": 84,
+      "voice": 1
+    },
+    {
+      "bar": 2,
+      "hand": "L",
+      "onset": 0,
+      "dur": 12,
+      "name": "Ab5",
+      "midi": 80,
+      "voice": 1
+    },
+    {
+      "bar": 3,
+      "hand": "R",
+      "onset": 0,
+      "dur": 1,
+      "name": "Eb6",
+      "midi": 87,
+      "voice": 1
+    },
+    {
+      "bar": 3,
+      "hand": "R",
+      "onset": 1,
+      "dur": 1,
+      "name": "Db6",
+      "midi": 85,
+      "voice": 1
+    },
+    {
+      "bar": 3,
+      "hand": "R",
+      "onset": 2,
+      "dur": 1,
+      "name": "Eb6",
+      "midi": 87,
+      "voice": 1
+    },
+    {
+      "bar": 3,
+      "hand": "R",
+      "onset": 3,
+      "dur": 1,
+      "name": "Ab6",
+      "midi": 92,
+      "voice": 1
+    },
+    {
+      "bar": 3,
+      "hand": "R",
+      "onset": 4,
+      "dur": 1,
+      "name": "Eb6",
+      "midi": 87,
+      "voice": 1
+    },
+    {
+      "bar": 3,
+      "hand": "R",
+      "onset": 5,
+      "dur": 1,
+      "name": "Db6",
+      "midi": 85,
+      "voice": 1
+    },
+    {
+      "bar": 3,
+      "hand": "R",
+      "onset": 6,
+      "dur": 1,
+      "name": "Eb6",
+      "midi": 87,
+      "voice": 1
+    },
+    {
+      "bar": 3,
+      "hand": "R",
+      "onset": 7,
+      "dur": 1,
+      "name": "Db6",
+      "midi": 85,
+      "voice": 1
+    },
+    {
+      "bar": 3,
+      "hand": "R",
+      "onset": 8,
+      "dur": 1,
+      "name": "Eb6",
+      "midi": 87,
+      "voice": 1
+    },
+    {
+      "bar": 3,
+      "hand": "R",
+      "onset": 9,
+      "dur": 1,
+      "name": "Ab6",
+      "midi": 92,
+      "voice": 1
+    },
+    {
+      "bar": 3,
+      "hand": "R",
+      "onset": 10,
+      "dur": 1,
+      "name": "Eb6",
+      "midi": 87,
+      "voice": 1
+    },
+    {
+      "bar": 3,
+      "hand": "R",
+      "onset": 11,
+      "dur": 1,
+      "name": "Db6",
+      "midi": 85,
+      "voice": 1
+    },
+    {
+      "bar": 3,
+      "hand": "L",
+      "onset": 0,
+      "dur": 12,
+      "name": "C6",
+      "midi": 84,
+      "voice": 1
+    },
+    {
+      "bar": 3,
+      "hand": "L",
+      "onset": 0,
+      "dur": 12,
+      "name": "Ab5",
+      "midi": 80,
+      "voice": 1
+    },
+    {
+      "bar": 3,
+      "hand": "L",
+      "onset": 0,
+      "dur": 12,
+      "name": "F5",
+      "midi": 77,
+      "voice": 1
+    },
+    {
+      "bar": 4,
+      "hand": "R",
+      "onset": 0,
+      "dur": 1,
+      "name": "Eb6",
+      "midi": 87,
+      "voice": 1
+    },
+    {
+      "bar": 4,
+      "hand": "R",
+      "onset": 1,
+      "dur": 1,
+      "name": "Db6",
+      "midi": 85,
+      "voice": 1
+    },
+    {
+      "bar": 4,
+      "hand": "R",
+      "onset": 2,
+      "dur": 1,
+      "name": "Eb6",
+      "midi": 87,
+      "voice": 1
+    },
+    {
+      "bar": 4,
+      "hand": "R",
+      "onset": 3,
+      "dur": 1,
+      "name": "Ab6",
+      "midi": 92,
+      "voice": 1
+    },
+    {
+      "bar": 4,
+      "hand": "R",
+      "onset": 4,
+      "dur": 1,
+      "name": "Eb6",
+      "midi": 87,
+      "voice": 1
+    },
+    {
+      "bar": 4,
+      "hand": "R",
+      "onset": 5,
+      "dur": 1,
+      "name": "Db6",
+      "midi": 85,
+      "voice": 1
+    },
+    {
+      "bar": 4,
+      "hand": "R",
+      "onset": 6,
+      "dur": 1,
+      "name": "C6",
+      "midi": 84,
+      "voice": 1
+    },
+    {
+      "bar": 4,
+      "hand": "R",
+      "onset": 7,
+      "dur": 1,
+      "name": "Bb5",
+      "midi": 82,
+      "voice": 1
+    },
+    {
+      "bar": 4,
+      "hand": "R",
+      "onset": 8,
+      "dur": 1,
+      "name": "C6",
+      "midi": 84,
+      "voice": 1
+    },
+    {
+      "bar": 4,
+      "hand": "R",
+      "onset": 9,
+      "dur": 1,
+      "name": "F6",
+      "midi": 89,
+      "voice": 1
+    },
+    {
+      "bar": 4,
+      "hand": "R",
+      "onset": 10,
+      "dur": 1,
+      "name": "C6",
+      "midi": 84,
+      "voice": 1
+    },
+    {
+      "bar": 4,
+      "hand": "R",
+      "onset": 11,
+      "dur": 1,
+      "name": "Bb5",
+      "midi": 82,
+      "voice": 1
+    },
+    {
+      "bar": 4,
+      "hand": "L",
+      "onset": 0,
+      "dur": 6,
+      "name": "Ab5",
+      "midi": 80,
+      "voice": 1
+    },
+    {
+      "bar": 4,
+      "hand": "L",
+      "onset": 0,
+      "dur": 6,
+      "name": "F5",
+      "midi": 77,
+      "voice": 1
+    },
+    {
+      "bar": 4,
+      "hand": "L",
+      "onset": 0,
+      "dur": 6,
+      "name": "Bb4",
+      "midi": 70,
+      "voice": 1
+    },
+    {
+      "bar": 4,
+      "hand": "L",
+      "onset": 6,
+      "dur": 6,
+      "name": "F5",
+      "midi": 77,
+      "voice": 1
+    },
+    {
+      "bar": 4,
+      "hand": "L",
+      "onset": 6,
+      "dur": 6,
+      "name": "Db5",
+      "midi": 73,
+      "voice": 1
+    },
+    {
+      "bar": 4,
+      "hand": "L",
+      "onset": 6,
+      "dur": 6,
+      "name": "Ab4",
+      "midi": 68,
+      "voice": 1
+    },
+    {
+      "bar": 5,
+      "hand": "R",
+      "onset": 0,
+      "dur": 1,
+      "name": "F6",
+      "midi": 89,
+      "voice": 1
+    },
+    {
+      "bar": 5,
+      "hand": "R",
+      "onset": 1,
+      "dur": 1,
+      "name": "Eb6",
+      "midi": 87,
+      "voice": 1
+    },
+    {
+      "bar": 5,
+      "hand": "R",
+      "onset": 2,
+      "dur": 1,
+      "name": "F6",
+      "midi": 89,
+      "voice": 1
+    },
+    {
+      "bar": 5,
+      "hand": "R",
+      "onset": 3,
+      "dur": 1,
+      "name": "Bb6",
+      "midi": 94,
+      "voice": 1
+    },
+    {
+      "bar": 5,
+      "hand": "R",
+      "onset": 4,
+      "dur": 1,
+      "name": "F6",
+      "midi": 89,
+      "voice": 1
+    },
+    {
+      "bar": 5,
+      "hand": "R",
+      "onset": 5,
+      "dur": 1,
+      "name": "Eb6",
+      "midi": 87,
+      "voice": 1
+    },
+    {
+      "bar": 5,
+      "hand": "R",
+      "onset": 6,
+      "dur": 1,
+      "name": "F6",
+      "midi": 89,
+      "voice": 1
+    },
+    {
+      "bar": 5,
+      "hand": "R",
+      "onset": 7,
+      "dur": 1,
+      "name": "Eb6",
+      "midi": 87,
+      "voice": 1
+    },
+    {
+      "bar": 5,
+      "hand": "R",
+      "onset": 8,
+      "dur": 1,
+      "name": "F6",
+      "midi": 89,
+      "voice": 1
+    },
+    {
+      "bar": 5,
+      "hand": "R",
+      "onset": 9,
+      "dur": 1,
+      "name": "Bb6",
+      "midi": 94,
+      "voice": 1
+    },
+    {
+      "bar": 5,
+      "hand": "R",
+      "onset": 10,
+      "dur": 1,
+      "name": "F6",
+      "midi": 89,
+      "voice": 1
+    },
+    {
+      "bar": 5,
+      "hand": "R",
+      "onset": 11,
+      "dur": 1,
+      "name": "Eb6",
+      "midi": 87,
+      "voice": 1
+    },
+    {
+      "bar": 5,
+      "hand": "L",
+      "onset": 0,
+      "dur": 12,
+      "name": "Ab5",
+      "midi": 80,
+      "voice": 1
+    },
+    {
+      "bar": 5,
+      "hand": "L",
+      "onset": 0,
+      "dur": 12,
+      "name": "Db6",
+      "midi": 85,
+      "voice": 1
+    },
+    {
+      "bar": 5,
+      "hand": "L",
+      "onset": 0,
+      "dur": 12,
+      "name": "Bb5",
+      "midi": 82,
+      "voice": 1
+    },
+    {
+      "bar": 5,
+      "hand": "L",
+      "onset": 0,
+      "dur": 12,
+      "name": "Gb5",
+      "midi": 78,
+      "voice": 1
+    },
+    {
+      "bar": 6,
+      "hand": "R",
+      "onset": 0,
+      "dur": 1,
+      "name": "F6",
+      "midi": 89,
+      "voice": 1
+    },
+    {
+      "bar": 6,
+      "hand": "R",
+      "onset": 1,
+      "dur": 1,
+      "name": "Eb6",
+      "midi": 87,
+      "voice": 1
+    },
+    {
+      "bar": 6,
+      "hand": "R",
+      "onset": 2,
+      "dur": 1,
+      "name": "F6",
+      "midi": 89,
+      "voice": 1
+    },
+    {
+      "bar": 6,
+      "hand": "R",
+      "onset": 3,
+      "dur": 1,
+      "name": "Ab6",
+      "midi": 92,
+      "voice": 1
+    },
+    {
+      "bar": 6,
+      "hand": "R",
+      "onset": 4,
+      "dur": 1,
+      "name": "F6",
+      "midi": 89,
+      "voice": 1
+    },
+    {
+      "bar": 6,
+      "hand": "R",
+      "onset": 5,
+      "dur": 1,
+      "name": "Eb6",
+      "midi": 87,
+      "voice": 1
+    },
+    {
+      "bar": 6,
+      "hand": "R",
+      "onset": 6,
+      "dur": 1,
+      "name": "F6",
+      "midi": 89,
+      "voice": 1
+    },
+    {
+      "bar": 6,
+      "hand": "R",
+      "onset": 7,
+      "dur": 1,
+      "name": "Eb6",
+      "midi": 87,
+      "voice": 1
+    },
+    {
+      "bar": 6,
+      "hand": "R",
+      "onset": 8,
+      "dur": 1,
+      "name": "F6",
+      "midi": 89,
+      "voice": 1
+    },
+    {
+      "bar": 6,
+      "hand": "R",
+      "onset": 9,
+      "dur": 1,
+      "name": "Ab6",
+      "midi": 92,
+      "voice": 1
+    },
+    {
+      "bar": 6,
+      "hand": "R",
+      "onset": 10,
+      "dur": 1,
+      "name": "F6",
+      "midi": 89,
+      "voice": 1
+    },
+    {
+      "bar": 6,
+      "hand": "R",
+      "onset": 11,
+      "dur": 1,
+      "name": "Eb6",
+      "midi": 87,
+      "voice": 1
+    },
+    {
+      "bar": 6,
+      "hand": "L",
+      "onset": 0,
+      "dur": 12,
+      "name": "Gb5",
+      "midi": 78,
+      "voice": 1
+    },
+    {
+      "bar": 6,
+      "hand": "L",
+      "onset": 0,
+      "dur": 12,
+      "name": "C6",
+      "midi": 84,
+      "voice": 1
+    },
+    {
+      "bar": 6,
+      "hand": "L",
+      "onset": 0,
+      "dur": 12,
+      "name": "Ab5",
+      "midi": 80,
+      "voice": 1
+    },
+    {
+      "bar": 7,
+      "hand": "R",
+      "onset": 0,
+      "dur": 1,
+      "name": "Eb6",
+      "midi": 87,
+      "voice": 1
+    },
+    {
+      "bar": 7,
+      "hand": "R",
+      "onset": 1,
+      "dur": 1,
+      "name": "Db6",
+      "midi": 85,
+      "voice": 1
+    },
+    {
+      "bar": 7,
+      "hand": "R",
+      "onset": 2,
+      "dur": 1,
+      "name": "Eb6",
+      "midi": 87,
+      "voice": 1
+    },
+    {
+      "bar": 7,
+      "hand": "R",
+      "onset": 3,
+      "dur": 3,
+      "name": "C7",
+      "midi": 96,
+      "voice": 2
+    },
+    {
+      "bar": 7,
+      "hand": "R",
+      "onset": 4,
+      "dur": 1,
+      "name": "Eb6",
+      "midi": 87,
+      "voice": 1
+    },
+    {
+      "bar": 7,
+      "hand": "R",
+      "onset": 5,
+      "dur": 1,
+      "name": "Db6",
+      "midi": 85,
+      "voice": 1
+    },
+    {
+      "bar": 7,
+      "hand": "R",
+      "onset": 6,
+      "dur": 3,
+      "name": "Ab6",
+      "midi": 92,
+      "voice": 2
+    },
+    {
+      "bar": 7,
+      "hand": "R",
+      "onset": 7,
+      "dur": 1,
+      "name": "Eb6",
+      "midi": 87,
+      "voice": 1
+    },
+    {
+      "bar": 7,
+      "hand": "R",
+      "onset": 8,
+      "dur": 1,
+      "name": "Db6",
+      "midi": 85,
+      "voice": 1
+    },
+    {
+      "bar": 7,
+      "hand": "R",
+      "onset": 9,
+      "dur": 3,
+      "name": "C7",
+      "midi": 96,
+      "voice": 2
+    },
+    {
+      "bar": 7,
+      "hand": "R",
+      "onset": 10,
+      "dur": 1,
+      "name": "Eb6",
+      "midi": 87,
+      "voice": 1
+    },
+    {
+      "bar": 7,
+      "hand": "R",
+      "onset": 11,
+      "dur": 1,
+      "name": "Db6",
+      "midi": 85,
+      "voice": 1
+    },
+    {
+      "bar": 7,
+      "hand": "L",
+      "onset": 0,
+      "dur": 12,
+      "name": "C6",
+      "midi": 84,
+      "voice": 1
+    },
+    {
+      "bar": 7,
+      "hand": "L",
+      "onset": 0,
+      "dur": 12,
+      "name": "Ab5",
+      "midi": 80,
+      "voice": 1
+    },
+    {
+      "bar": 7,
+      "hand": "L",
+      "onset": 0,
+      "dur": 12,
+      "name": "F5",
+      "midi": 77,
+      "voice": 1
+    },
+    {
+      "bar": 8,
+      "hand": "R",
+      "onset": 0,
+      "dur": 1,
+      "name": "Eb6",
+      "midi": 87,
+      "voice": 1
+    },
+    {
+      "bar": 8,
+      "hand": "R",
+      "onset": 1,
+      "dur": 1,
+      "name": "Db6",
+      "midi": 85,
+      "voice": 1
+    },
+    {
+      "bar": 8,
+      "hand": "R",
+      "onset": 2,
+      "dur": 1,
+      "name": "Eb6",
+      "midi": 87,
+      "voice": 1
+    },
+    {
+      "bar": 8,
+      "hand": "R",
+      "onset": 3,
+      "dur": 3,
+      "name": "C7",
+      "midi": 96,
+      "voice": 2
+    },
+    {
+      "bar": 8,
+      "hand": "R",
+      "onset": 4,
+      "dur": 1,
+      "name": "Eb6",
+      "midi": 87,
+      "voice": 1
+    },
+    {
+      "bar": 8,
+      "hand": "R",
+      "onset": 5,
+      "dur": 1,
+      "name": "Db6",
+      "midi": 85,
+      "voice": 1
+    },
+    {
+      "bar": 8,
+      "hand": "R",
+      "onset": 6,
+      "dur": 3,
+      "name": "Ab6",
+      "midi": 92,
+      "voice": 2
+    },
+    {
+      "bar": 8,
+      "hand": "R",
+      "onset": 7,
+      "dur": 1,
+      "name": "Eb6",
+      "midi": 87,
+      "voice": 1
+    },
+    {
+      "bar": 8,
+      "hand": "R",
+      "onset": 8,
+      "dur": 1,
+      "name": "Db6",
+      "midi": 85,
+      "voice": 1
+    },
+    {
+      "bar": 8,
+      "hand": "R",
+      "onset": 9,
+      "dur": 3,
+      "name": "C7",
+      "midi": 96,
+      "voice": 2
+    },
+    {
+      "bar": 8,
+      "hand": "R",
+      "onset": 10,
+      "dur": 1,
+      "name": "Eb6",
+      "midi": 87,
+      "voice": 1
+    },
+    {
+      "bar": 8,
+      "hand": "R",
+      "onset": 11,
+      "dur": 1,
+      "name": "Db6",
+      "midi": 85,
+      "voice": 1
+    },
+    {
+      "bar": 8,
+      "hand": "L",
+      "onset": 0,
+      "dur": 12,
+      "name": "Ab5",
+      "midi": 80,
+      "voice": 1
+    },
+    {
+      "bar": 8,
+      "hand": "L",
+      "onset": 0,
+      "dur": 12,
+      "name": "F5",
+      "midi": 77,
+      "voice": 1
+    },
+    {
+      "bar": 8,
+      "hand": "L",
+      "onset": 0,
+      "dur": 12,
+      "name": "Bb4",
+      "midi": 70,
+      "voice": 1
+    },
+    {
+      "bar": 9,
+      "hand": "R",
+      "onset": 0,
+      "dur": 1,
+      "name": "F6",
+      "midi": 89,
+      "voice": 1
+    },
+    {
+      "bar": 9,
+      "hand": "R",
+      "onset": 1,
+      "dur": 1,
+      "name": "Eb6",
+      "midi": 87,
+      "voice": 1
+    },
+    {
+      "bar": 9,
+      "hand": "R",
+      "onset": 2,
+      "dur": 1,
+      "name": "F6",
+      "midi": 89,
+      "voice": 1
+    },
+    {
+      "bar": 9,
+      "hand": "R",
+      "onset": 3,
+      "dur": 1,
+      "name": "Bb6",
+      "midi": 94,
+      "voice": 1
+    },
+    {
+      "bar": 9,
+      "hand": "R",
+      "onset": 4,
+      "dur": 1,
+      "name": "F6",
+      "midi": 89,
+      "voice": 1
+    },
+    {
+      "bar": 9,
+      "hand": "R",
+      "onset": 5,
+      "dur": 1,
+      "name": "Eb6",
+      "midi": 87,
+      "voice": 1
+    },
+    {
+      "bar": 9,
+      "hand": "R",
+      "onset": 6,
+      "dur": 1,
+      "name": "F6",
+      "midi": 89,
+      "voice": 1
+    },
+    {
+      "bar": 9,
+      "hand": "R",
+      "onset": 7,
+      "dur": 1,
+      "name": "Eb6",
+      "midi": 87,
+      "voice": 1
+    },
+    {
+      "bar": 9,
+      "hand": "R",
+      "onset": 8,
+      "dur": 1,
+      "name": "F6",
+      "midi": 89,
+      "voice": 1
+    },
+    {
+      "bar": 9,
+      "hand": "R",
+      "onset": 9,
+      "dur": 1,
+      "name": "Bb6",
+      "midi": 94,
+      "voice": 1
+    },
+    {
+      "bar": 9,
+      "hand": "R",
+      "onset": 10,
+      "dur": 1,
+      "name": "F6",
+      "midi": 89,
+      "voice": 1
+    },
+    {
+      "bar": 9,
+      "hand": "R",
+      "onset": 11,
+      "dur": 1,
+      "name": "Eb6",
+      "midi": 87,
+      "voice": 1
+    },
+    {
+      "bar": 9,
+      "hand": "L",
+      "onset": 0,
+      "dur": 12,
+      "name": "F5",
+      "midi": 77,
+      "voice": 1
+    },
+    {
+      "bar": 9,
+      "hand": "L",
+      "onset": 0,
+      "dur": 12,
+      "name": "Db5",
+      "midi": 73,
+      "voice": 1
+    },
+    {
+      "bar": 9,
+      "hand": "L",
+      "onset": 0,
+      "dur": 12,
+      "name": "Bb4",
+      "midi": 70,
+      "voice": 1
+    },
+    {
+      "bar": 9,
+      "hand": "L",
+      "onset": 0,
+      "dur": 12,
+      "name": "Gb4",
+      "midi": 66,
+      "voice": 1
+    },
+    {
+      "bar": 9,
+      "hand": "L",
+      "onset": 3,
+      "dur": 6,
+      "name": "Bb5",
+      "midi": 82,
+      "voice": 2
+    },
+    {
+      "bar": 9,
+      "hand": "L",
+      "onset": 9,
+      "dur": 3,
+      "name": "Bb5",
+      "midi": 82,
+      "voice": 2
+    },
+    {
+      "bar": 10,
+      "hand": "R",
+      "onset": 0,
+      "dur": 1,
+      "name": "F6",
+      "midi": 89,
+      "voice": 1
+    },
+    {
+      "bar": 10,
+      "hand": "R",
+      "onset": 1,
+      "dur": 1,
+      "name": "Eb6",
+      "midi": 87,
+      "voice": 1
+    },
+    {
+      "bar": 10,
+      "hand": "R",
+      "onset": 2,
+      "dur": 1,
+      "name": "F6",
+      "midi": 89,
+      "voice": 1
+    },
+    {
+      "bar": 10,
+      "hand": "R",
+      "onset": 3,
+      "dur": 1,
+      "name": "Ab6",
+      "midi": 92,
+      "voice": 1
+    },
+    {
+      "bar": 10,
+      "hand": "R",
+      "onset": 4,
+      "dur": 1,
+      "name": "F6",
+      "midi": 89,
+      "voice": 1
+    },
+    {
+      "bar": 10,
+      "hand": "R",
+      "onset": 5,
+      "dur": 1,
+      "name": "Eb6",
+      "midi": 87,
+      "voice": 1
+    },
+    {
+      "bar": 10,
+      "hand": "R",
+      "onset": 6,
+      "dur": 1,
+      "name": "F6",
+      "midi": 89,
+      "voice": 1
+    },
+    {
+      "bar": 10,
+      "hand": "R",
+      "onset": 7,
+      "dur": 1,
+      "name": "Eb6",
+      "midi": 87,
+      "voice": 1
+    },
+    {
+      "bar": 10,
+      "hand": "R",
+      "onset": 8,
+      "dur": 1,
+      "name": "F6",
+      "midi": 89,
+      "voice": 1
+    },
+    {
+      "bar": 10,
+      "hand": "R",
+      "onset": 9,
+      "dur": 1,
+      "name": "Ab6",
+      "midi": 92,
+      "voice": 1
+    },
+    {
+      "bar": 10,
+      "hand": "R",
+      "onset": 10,
+      "dur": 1,
+      "name": "F6",
+      "midi": 89,
+      "voice": 1
+    },
+    {
+      "bar": 10,
+      "hand": "R",
+      "onset": 11,
+      "dur": 1,
+      "name": "Eb6",
+      "midi": 87,
+      "voice": 1
+    },
+    {
+      "bar": 10,
+      "hand": "L",
+      "onset": 0,
+      "dur": 12,
+      "name": "Bb4",
+      "midi": 70,
+      "voice": 1
+    },
+    {
+      "bar": 10,
+      "hand": "L",
+      "onset": 0,
+      "dur": 12,
+      "name": "F5",
+      "midi": 77,
+      "voice": 1
+    },
+    {
+      "bar": 10,
+      "hand": "L",
+      "onset": 0,
+      "dur": 12,
+      "name": "C5",
+      "midi": 72,
+      "voice": 1
+    },
+    {
+      "bar": 10,
+      "hand": "L",
+      "onset": 0,
+      "dur": 12,
+      "name": "Gb4",
+      "midi": 66,
+      "voice": 1
+    },
+    {
+      "bar": 10,
+      "hand": "L",
+      "onset": 3,
+      "dur": 6,
+      "name": "Ab5",
+      "midi": 80,
+      "voice": 2
+    },
+    {
+      "bar": 10,
+      "hand": "L",
+      "onset": 9,
+      "dur": 3,
+      "name": "Ab5",
+      "midi": 80,
+      "voice": 2
+    },
+    {
+      "bar": 11,
+      "hand": "R",
+      "onset": 0,
+      "dur": 1,
+      "name": "Eb6",
+      "midi": 87,
+      "voice": 1
+    },
+    {
+      "bar": 11,
+      "hand": "R",
+      "onset": 1,
+      "dur": 1,
+      "name": "Db6",
+      "midi": 85,
+      "voice": 1
+    },
+    {
+      "bar": 11,
+      "hand": "R",
+      "onset": 2,
+      "dur": 1,
+      "name": "Eb6",
+      "midi": 87,
+      "voice": 1
+    },
+    {
+      "bar": 11,
+      "hand": "R",
+      "onset": 3,
+      "dur": 1,
+      "name": "Ab6",
+      "midi": 92,
+      "voice": 1
+    },
+    {
+      "bar": 11,
+      "hand": "R",
+      "onset": 4,
+      "dur": 1,
+      "name": "Eb6",
+      "midi": 87,
+      "voice": 1
+    },
+    {
+      "bar": 11,
+      "hand": "R",
+      "onset": 5,
+      "dur": 1,
+      "name": "Db6",
+      "midi": 85,
+      "voice": 1
+    },
+    {
+      "bar": 11,
+      "hand": "R",
+      "onset": 6,
+      "dur": 1,
+      "name": "Eb6",
+      "midi": 87,
+      "voice": 1
+    },
+    {
+      "bar": 11,
+      "hand": "R",
+      "onset": 7,
+      "dur": 1,
+      "name": "Db6",
+      "midi": 85,
+      "voice": 1
+    },
+    {
+      "bar": 11,
+      "hand": "R",
+      "onset": 8,
+      "dur": 1,
+      "name": "Eb6",
+      "midi": 87,
+      "voice": 1
+    },
+    {
+      "bar": 11,
+      "hand": "R",
+      "onset": 9,
+      "dur": 1,
+      "name": "Ab6",
+      "midi": 92,
+      "voice": 1
+    },
+    {
+      "bar": 11,
+      "hand": "R",
+      "onset": 10,
+      "dur": 1,
+      "name": "Eb6",
+      "midi": 87,
+      "voice": 1
+    },
+    {
+      "bar": 11,
+      "hand": "R",
+      "onset": 11,
+      "dur": 1,
+      "name": "Db6",
+      "midi": 85,
+      "voice": 1
+    },
+    {
+      "bar": 11,
+      "hand": "L",
+      "onset": 0,
+      "dur": 12,
+      "name": "Eb5",
+      "midi": 75,
+      "voice": 1
+    },
+    {
+      "bar": 11,
+      "hand": "L",
+      "onset": 0,
+      "dur": 12,
+      "name": "C5",
+      "midi": 72,
+      "voice": 1
+    },
+    {
+      "bar": 11,
+      "hand": "L",
+      "onset": 0,
+      "dur": 12,
+      "name": "Ab4",
+      "midi": 68,
+      "voice": 1
+    },
+    {
+      "bar": 11,
+      "hand": "L",
+      "onset": 0,
+      "dur": 12,
+      "name": "F4",
+      "midi": 65,
+      "voice": 1
+    },
+    {
+      "bar": 11,
+      "hand": "L",
+      "onset": 3,
+      "dur": 6,
+      "name": "Ab5",
+      "midi": 80,
+      "voice": 2
+    },
+    {
+      "bar": 11,
+      "hand": "L",
+      "onset": 9,
+      "dur": 3,
+      "name": "Ab5",
+      "midi": 80,
+      "voice": 2
+    },
+    {
+      "bar": 12,
+      "hand": "R",
+      "onset": 0,
+      "dur": 1,
+      "name": "Eb6",
+      "midi": 87,
+      "voice": 1
+    },
+    {
+      "bar": 12,
+      "hand": "R",
+      "onset": 0,
+      "dur": 1,
+      "name": "C6",
+      "midi": 84,
+      "voice": 1
+    },
+    {
+      "bar": 12,
+      "hand": "R",
+      "onset": 1,
+      "dur": 1,
+      "name": "Db6",
+      "midi": 85,
+      "voice": 1
+    },
+    {
+      "bar": 12,
+      "hand": "R",
+      "onset": 2,
+      "dur": 1,
+      "name": "Eb6",
+      "midi": 87,
+      "voice": 1
+    },
+    {
+      "bar": 12,
+      "hand": "R",
+      "onset": 3,
+      "dur": 1,
+      "name": "Ab6",
+      "midi": 92,
+      "voice": 1
+    },
+    {
+      "bar": 12,
+      "hand": "R",
+      "onset": 4,
+      "dur": 1,
+      "name": "Eb6",
+      "midi": 87,
+      "voice": 1
+    },
+    {
+      "bar": 12,
+      "hand": "R",
+      "onset": 5,
+      "dur": 1,
+      "name": "Db6",
+      "midi": 85,
+      "voice": 1
+    },
+    {
+      "bar": 12,
+      "hand": "R",
+      "onset": 6,
+      "dur": 1,
+      "name": "C6",
+      "midi": 84,
+      "voice": 1
+    },
+    {
+      "bar": 12,
+      "hand": "R",
+      "onset": 7,
+      "dur": 1,
+      "name": "Bb5",
+      "midi": 82,
+      "voice": 1
+    },
+    {
+      "bar": 12,
+      "hand": "R",
+      "onset": 8,
+      "dur": 1,
+      "name": "C6",
+      "midi": 84,
+      "voice": 1
+    },
+    {
+      "bar": 12,
+      "hand": "R",
+      "onset": 9,
+      "dur": 1,
+      "name": "F6",
+      "midi": 89,
+      "voice": 1
+    },
+    {
+      "bar": 12,
+      "hand": "R",
+      "onset": 10,
+      "dur": 1,
+      "name": "C6",
+      "midi": 84,
+      "voice": 1
+    },
+    {
+      "bar": 12,
+      "hand": "R",
+      "onset": 11,
+      "dur": 1,
+      "name": "Bb5",
+      "midi": 82,
+      "voice": 1
+    },
+    {
+      "bar": 12,
+      "hand": "L",
+      "onset": 0,
+      "dur": 6,
+      "name": "Ab5",
+      "midi": 80,
+      "voice": 1
+    },
+    {
+      "bar": 12,
+      "hand": "L",
+      "onset": 0,
+      "dur": 6,
+      "name": "F5",
+      "midi": 77,
+      "voice": 1
+    },
+    {
+      "bar": 12,
+      "hand": "L",
+      "onset": 0,
+      "dur": 6,
+      "name": "Bb4",
+      "midi": 70,
+      "voice": 1
+    },
+    {
+      "bar": 12,
+      "hand": "L",
+      "onset": 6,
+      "dur": 6,
+      "name": "F5",
+      "midi": 77,
+      "voice": 1
+    },
+    {
+      "bar": 12,
+      "hand": "L",
+      "onset": 6,
+      "dur": 6,
+      "name": "Db5",
+      "midi": 73,
+      "voice": 1
+    },
+    {
+      "bar": 12,
+      "hand": "L",
+      "onset": 6,
+      "dur": 6,
+      "name": "Ab4",
+      "midi": 68,
+      "voice": 1
+    }
+  ]
+}
