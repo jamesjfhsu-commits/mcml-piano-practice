@@ -118,7 +118,8 @@ const next = p => p+1===loop[1]*12 || p+1===ticks.length ? (loop[0]-1)*12 : p+1;
 function state(){
   const {bar,onset,lit}=ticks[pos];
   return {bar,onset,playing,tempoPct,secondsPerBar:12*seconds(),hands,loop:[...loop],wait,countIn,range,
-    syncMs,tolMs,attempt,lastResult,metronome:metronome(),barStartMs:playing?heard(start):null,
+    syncMs,tolMs,attempt,lastResult,metronome:metronome(),audioOriginMs:origin,
+    barStartMs:playing && !starting?heard(start):null,
     lit:lit.filter(shown).map(({midi,hand})=>({midi,hand})),pressed:[...pressed],
     chord:bars[bar-1].chords.findLast(c=>c.onset<=onset).name};
 }
@@ -202,16 +203,17 @@ function render(){
 }
 
 // Audio runs ahead of the display. Anchor each transport run to one output timestamp.
-let ctx, master, bus, clicks, start, origin, cursor, timer;
+let ctx, master, bus, clicks, start, origin=null, cursor, timer, starting=null;
 let lead=0, beat=-1, fraction=0, fresh=true, pendingBar=null, firstOnset=0;
 function heard(time){
   return origin+time*1000+syncMs;
 }
 function outputOrigin(){
+  if(ctx.currentTime<=0) return null;
   const stamp=ctx.getOutputTimestamp?.();
   if(stamp?.contextTime>0 && stamp.performanceTime>0)
     return stamp.performanceTime-1000*stamp.contextTime;
-  return performance.now()+1000*((ctx.outputLatency||0)+(ctx.baseLatency||0)-ctx.currentTime);
+  return null;
 }
 function voice(hz,time,length,level,click=false){
   const gain=ctx.createGain();
@@ -278,7 +280,6 @@ function beginRun(count){
   clicks=ctx.createGain();
   clicks.connect(ctx.destination);
   clicks.gain.value=metronome().volume/100;
-  origin=outputOrigin();
   lead=count?4:0;
   beat=-1;
   const first=ctx.currentTime+.035+Math.max(0,-syncMs/1000);
@@ -295,6 +296,8 @@ function silence(){
 }
 function pump(){
   if(!playing) return;
+  const sample=outputOrigin();
+  if(sample!==null) origin+=(sample-origin)*.25;
   const now=performance.now(), step=seconds(), begin=heard(start), end=heard(start+12*step);
   const bar=ticks[pos].bar, base=(bar-1)*12, following=next(base+11);
   // Once the input window closes we can queue the next downbeat on a likely pass.
@@ -349,7 +352,7 @@ function pump(){
   if(changed) render();
   else movePlayhead();
 }
-function play(){
+async function play(){
   if(playing) return;
   if(!ctx){
     ctx=new AudioContext();
@@ -357,8 +360,21 @@ function play(){
     master.connect(ctx.destination);
     master.gain.value=$('volume').value/100;
   }
-  ctx.resume();
+  const request=starting=Symbol();
   playing=true;
+  render();
+  await ctx.resume();
+  while(starting===request){
+    const sample=outputOrigin();
+    const latency=(ctx.outputLatency||0)+(ctx.baseLatency||0);
+    if(sample!==null || (ctx.currentTime>0 && latency>0)){
+      origin=sample ?? performance.now()+1000*(latency-ctx.currentTime);
+      break;
+    }
+    await new Promise(resolve=>setTimeout(resolve,12));
+  }
+  if(starting!==request) return;
+  starting=null;
   if(wait){
     pos-=ticks[pos].onset;
     fraction=0;
@@ -369,6 +385,12 @@ function play(){
 }
 function pause(){
   if(!playing) return;
+  if(starting){
+    starting=null;
+    playing=false;
+    render();
+    return;
+  }
   clearInterval(timer);
   silence();
   fresh=lead>0;
