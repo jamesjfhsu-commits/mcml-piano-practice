@@ -11,6 +11,16 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 class ScoreTests(unittest.TestCase):
+    def test_onsets_x(self):
+        bars, _ = extract(ROOT/"input/score.pdf")
+        for bar in bars:
+            with self.subTest(bar=bar["bar"]):
+                xs = bar["onsets_x"]
+                self.assertEqual(len(xs), 12)
+                self.assertTrue(all(a < b for a, b in zip(xs, xs[1:])))
+                self.assertLess(bar["bbox"]["x0"], xs[0])
+                self.assertLess(xs[-1], bar["bbox"]["x1"])
+
     def test_five_flats(self):
         names = [pitch(100, 5, 100-i*2.5)[0] for i in range(7)]
         self.assertEqual(names, "F5 Gb5 Ab5 Bb5 C6 Db6 Eb6".split())

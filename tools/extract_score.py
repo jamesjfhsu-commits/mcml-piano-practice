@@ -117,7 +117,8 @@ def read_bar(number, area, right, left, spacing, stems, beams):
             cursor += dur
         if cursor != 12:
             raise ValueError((number,hand,voice,rhythm))
-    return notes, symbols(area,right,xs)
+    # xs holds each RH group's leftmost glyph origin. Opus heads are about 7 pt wide.
+    return notes, symbols(area,right,xs), [x + 3.5 for x in xs]
 
 
 def extract(path):
@@ -129,9 +130,9 @@ def extract(path):
                 if not bars or box["y0"] != bars[-1]["bbox"]["y0"] or page.number+1 != bars[-1]["page"]:
                     system += 1
                 number = len(bars)+1
-                notes,(chords,dynamic) = read_bar(number,area,*geometry)
+                notes,(chords,dynamic),onsets_x = read_bar(number,area,*geometry)
                 bars.append(dict(bar=number,page=page.number+1,system=system,bbox=box,
-                                 chords=chords,dynamic=dynamic))
+                                 chords=chords,dynamic=dynamic,onsets_x=onsets_x))
                 written.extend(notes)
                 if number == META["bars"]:
                     return bars,written
