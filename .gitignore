@@ -3,3 +3,4 @@ input/
 working/tmp/
 __pycache__/
 *.pyc
+tmp/

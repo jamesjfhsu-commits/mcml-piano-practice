@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="zh-Hant">
+<meta charset="utf-8">
+<title>Merry Christmas Mr. Lawrence｜鋼琴</title>
+<style>
+*{box-sizing:border-box}
+body{margin:20px;background:#f7f7f5;color:#222;font:15px "Segoe UI","Microsoft JhengHei",sans-serif;accent-color:#245951}
+header,.row,.group,nav,#beats{display:flex;align-items:center;gap:10px}
+header,.row{justify-content:space-between}
+header{height:54px;display:grid;grid-template-columns:1fr auto 1fr}
+h1{font:600 21px Georgia,"Microsoft JhengHei",serif}
+#bar{font-size:30px}
+#beats{margin-left:10px}
+#beats i{border:2px solid #245951;width:13px;height:13px;border-radius:50%}
+.active{background:#245951}
+#harmony{justify-self:end}
+#chord{font-size:36px}
+#dynamic{font:bold italic 28px Georgia}
+button,select{border:1px solid #cccfc9;border-radius:7px;background:white;color:inherit;padding:6px 10px;font:inherit;cursor:pointer}
+button:hover,select:hover{border-color:#245951}
+nav{gap:5px;margin:9px 0 12px}
+nav button{flex:1;padding:2px;font-weight:600}
+nav small{display:block;font-size:13px;font-weight:400}
+.loop{background:#e4eeea;border-color:#d3e2dc}
+.current,#play{background:#20574f;color:white;border-color:#20574f}
+section,footer{background:white;border:1px solid #dedfd9;border-radius:12px}
+section{position:relative;text-align:center;padding:6px 0}
+figure{position:relative;width:500px;margin:auto}
+img{display:block;width:100%;height:235px}
+#cursor{position:absolute;top:0;bottom:0;width:2px;background:#dc2626cc}
+aside{position:absolute;bottom:12px;right:16px;font-size:13px;color:#666}
+#feedback{position:absolute;top:14px;left:18px;font-weight:600;color:#245951}
+#keys{position:relative;display:flex;height:192px;margin:16px 0 38px}
+.key{position:relative;flex:1;background:linear-gradient(white 90%,#f4f4f2);border:1px solid #929591;border-radius:0 0 6px 6px;box-shadow:0 3px #b4b6b3}
+.black{position:absolute;height:60%;z-index:1;background:linear-gradient(#191a1c,#38393d);border-color:#17181a;box-shadow:0 4px #151618}
+.next-R{background:#c9d8fa}
+.next-L{background:#fad5c2}
+.target-R{background:#2563eb}
+.target-L{background:#ea580c}
+.key strong,.key span,.pressed:after{position:absolute;left:50%;transform:translateX(-50%)}
+.key strong{bottom:19px;color:white;font-size:16px;text-align:center;line-height:1.35;white-space:nowrap}
+.key small{display:block;font-size:13px}
+.full .key strong{font-size:12px}
+.key span{top:calc(100% + 6px);font-size:13px;color:#565d5b;font-weight:600}
+.pressed{outline:4px solid #16a34a;outline-offset:-5px}
+.pressed:after{content:"";bottom:7px;background:#16a34a;border:1px solid white;width:8px;height:8px;border-radius:50%}
+footer{padding:10px 14px}
+.row+.row{border-top:1px solid #eee;margin-top:9px;padding-top:9px}
+label{display:inline-flex;align-items:center;gap:5px}
+input{cursor:pointer;margin:0}
+input[type=checkbox]{width:16px;height:16px}
+#play{width:52px;font-size:18px}
+#volume{width:85px}
+#speed{min-width:202px;font-variant-numeric:tabular-nums}
+#device{color:#58635f;font-size:13px;max-width:210px;overflow-wrap:anywhere}
+.group{gap:8px}
+.segment{display:flex}
+.segment button{border-radius:0;margin-left:-1px}
+.segment button:first-child{border-radius:7px 0 0 7px}
+.segment button:last-child{border-radius:0 7px 7px 0}
+.segment [aria-pressed=true]{background:#e4eeea;color:#16483f;border-color:#659087;z-index:1}
+</style>
+<header>
+<h1>Merry Christmas Mr. Lawrence｜鋼琴</h1>
+<div class="group"><b id="bar"></b><div id="beats"><i></i><i></i><i></i><i></i></div></div>
+<div id="harmony" class="group"><span id="pedal" hidden>踏板</span><b id="chord"></b><em id="dynamic"></em></div>
+</header>
+<nav id="bars"></nav>
+<section>
+<figure><img id="score-crop" alt="本小節鋼琴譜"><div id="cursor"></div></figure>
+<div id="feedback"></div><aside>游標位置為估計</aside>
+</section>
+<div id="keys"></div>
+<footer>
+<div class="row">
+<div class="group"><button id="play" title="播放／暫停 (Space)">▶</button><button id="home" title="Home">⟲ 回起點</button></div>
+<label>速度 <input id="tempo" type="range" min="30" max="100"><output id="speed"></output></label>
+<div class="group">循環 <select id="from" aria-label="起始小節"></select> 至 <select id="to" aria-label="結束小節"></select></div>
+<div class="group">手 <div class="segment" id="hands"><button value="both">雙手</button><button value="R">右手</button><button value="L">左手</button></div></div>
+</div>
+<div class="row">
+<label><input id="count" type="checkbox" checked>預備拍</label>
+<label><input id="metro" type="checkbox">節拍器</label>
+<label><input id="wait" type="checkbox" disabled>等我彈對</label>
+<label>音量 <input id="volume" type="range" value="60"></label>
+<div class="group">鍵盤範圍 <div class="segment" id="range"><button value="song">曲子音域</button><button value="full">61 鍵</button></div></div>
+<div class="group"><button id="connect">連接 GO:KEYS 5</button><span id="device">連接後可使用等我彈對</span></div>
+</div>
+</footer>
+<script src="practice-data.js"></script>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const {bars, notes, crops, meta} = window.MCML_DATA;
+const flat = name => name.replaceAll('b','♭');
+const ticks = bars.map(({bar}) => Array.from({length:12}, (_,i) => {
+  const lit = notes.filter(n => n.bar===bar && n.onset<=i && i<n.onset+n.dur);
+  return {bar, onset:i, lit, attacks:lit.filter(n => n.onset===i)};
+})).flat();
+let pos=0, playing=false, tempoPct=50, hands='both', loop=[1,12], wait=false, countIn=true, range='song';
+const pressed=new Set(), needed=new Set();
+const shown = n => hands==='both' || hands===n.hand;
+const seconds = () => 20 / (meta.tempo_dotted_quarter * tempoPct/100);
+const next = p => p+1===loop[1]*12 || p+1===ticks.length ? (loop[0]-1)*12 : p+1;
+function state(){
+  const {bar,onset,lit}=ticks[pos];
+  return {bar,onset,playing,tempoPct,secondsPerBar:12*seconds(),hands,loop:[...loop],wait,countIn,range,
+    lit:lit.filter(shown).map(({midi,hand})=>({midi,hand})),pressed:[...pressed],
+    chord:bars[bar-1].chords.findLast(c=>c.onset<=onset).name};
+}
+for(const b of bars){
+  const button=document.createElement('button');
+  button.innerHTML=b.bar+'<small>'+b.chords.map(c=>flat(c.name)).join(' · ')+'</small>';
+  button.onclick=()=>seek(b.bar);
+  $('bars').append(button);
+  for(const id of ['from','to']) $(id).add(new Option(b.bar,b.bar));
+}
+const keys=new Map();
+function setRange(value){
+  range=value;
+  keys.clear();
+  const root=$('keys');
+  root.replaceChildren();
+  root.classList.toggle('full',range==='full');
+  const low=range==='full'?36:65;
+  const black=m=>[1,3,6,8,10].includes(m%12);
+  const width=100/Array.from({length:97-low},(_,i)=>i+low).filter(m=>!black(m)).length;
+  let whites=0;
+  for(let m=low;m<=96;m++){
+    const k=document.createElement('div');
+    k.dataset.midi=m;
+    k.className='key';
+    if(black(m)){
+      k.classList.add('black');
+      k.style.left=(whites-.33)*width+'%';
+      k.style.width=.66*width+'%';
+    }else whites++;
+    if(m%12===0) k.innerHTML='<span>C'+(m/12-1)+'</span>';
+    k.append(document.createElement('strong'));
+    root.append(k);
+    keys.set(m,k);
+  }
+  render();
+}
+function render(){
+  const {bar,onset,chord}=state();
+  $('bar').textContent='第 '+bar+' 小節 / '+bars.length;
+  $('chord').textContent=flat(chord);
+  $('dynamic').textContent=bars.slice(0,bar).findLast(b=>b.dynamic)?.dynamic || '';
+  $('feedback').textContent=lead?'預備拍 '+(5-lead)+' / 4':needed.size?'等我彈對 · 還差 '+needed.size+' 音':'';
+  Array.from($('beats').children).forEach((el,i)=>el.classList.toggle('active',i===(lead?4-lead:Math.floor(onset/3))));
+  Array.from($('bars').children).forEach((el,i)=>{
+    el.className=i+1===bar?'current':i+1>=loop[0] && i+1<=loop[1]?'loop':'';
+  });
+  const img=$('score-crop');
+  if(+img.dataset.bar!==bar){
+    img.dataset.bar=bar;
+    img.src=crops[bar];
+  }
+  $('cursor').style.left=onset/12*100+'%';
+  let p=next(pos);
+  while(p!==pos && !ticks[p].attacks.some(shown) && p!==(loop[1]*12-1)) p=next(p);
+  for(const [m,k] of keys){
+    const n=ticks[pos].lit.find(n=>n.midi===m && shown(n));
+    const preview=ticks[p].attacks.find(n=>n.midi===m && shown(n));
+    for(const hand of ['R','L']){
+      k.classList.toggle('target-'+hand,n?.hand===hand);
+      k.classList.toggle('next-'+hand,preview?.hand===hand);
+    }
+    k.classList.toggle('pressed',pressed.has(m));
+    k.lastElementChild.innerHTML=n?flat(n.name.replace(/\d/g,''))+'<small>'+(n.hand==='R'?'右':'左')+'</small>':'';
+  }
+  $('play').textContent=playing?'❚❚':'▶';
+  $('tempo').value=tempoPct;
+  $('speed').textContent=tempoPct+'%　附點四分音符 = '+ +(meta.tempo_dotted_quarter*tempoPct/100).toFixed(1);
+  $('from').value=loop[0];
+  $('to').value=loop[1];
+  $('count').checked=countIn;
+  $('wait').checked=wait;
+  for(const id of ['hands','range']){
+    for(const b of $(id).children) b.setAttribute('aria-pressed',b.value===(id==='hands'?hands:range));
+  }
+}
+
+// Queue at most one eighth ahead. Only advance the display when its audio is due.
+let ctx, master, bus, due, queued, lead=0, timer, fraction=0, fresh=true;
+function voice(hz,time,length,level,click=false){
+  const gain=ctx.createGain();
+  gain.connect(bus);
+  const end=time+length;
+  gain.gain.setValueAtTime(0,time);
+  gain.gain.linearRampToValueAtTime(level,time+.008);
+  gain.gain.exponentialRampToValueAtTime(level*.1,Math.min(end,time+1.5));
+  gain.gain.linearRampToValueAtTime(0,end+.025);
+  for(const cents of click?[0]:[-3,3]){
+    const osc=ctx.createOscillator();
+    osc.frequency.value=hz;
+    osc.type=click?'sine':'triangle';
+    osc.detune.value=cents;
+    osc.connect(gain);
+    osc.start(time);
+    osc.stop(end+.03);
+  }
+}
+function schedule(p,count,time,restart=false){
+  const {onset,lit,attacks}=ticks[p];
+  if(count || ($('metro').checked && onset%3===0))
+    voice((count?count===4:onset===0)?1350:950,time,.055,.17,true);
+  if(count) return;
+  for(const n of restart?lit:attacks){
+    const length=(n.onset+n.dur-onset-(restart?fraction:0))*seconds();
+    voice(440*2**((n.midi-69)/12),time,length,shown(n) ? .065 : .026);
+  }
+}
+function enter(time,requireAttack=true){
+  needed.clear();
+  if(wait && !lead && requireAttack)
+    for(const n of ticks[pos].attacks.filter(shown)) needed.add(n.midi);
+  due=time+(lead?3:1-fraction)*seconds();
+  queued=null;
+  render();
+}
+function pump(){
+  if(!playing || needed.size) return;
+  const now=ctx.currentTime;
+  if(!queued && now+.1>=due){
+    queued={p:lead?pos:next(pos),count:Math.max(0,lead-1)};
+    schedule(queued.p,queued.count,Math.max(now,due),lead===1);
+  }
+  if(now>=due){
+    pos=queued.p;
+    lead=queued.count;
+    fraction=0;
+    enter(Math.max(due,now-.05));
+  }
+}
+function play(){
+  if(playing) return;
+  if(!ctx){
+    ctx=new AudioContext();
+    master=ctx.createGain();
+    master.connect(ctx.destination);
+    master.gain.value=$('volume').value/100;
+  }
+  ctx.resume();
+  playing=true;
+  bus=ctx.createGain();
+  bus.connect(master);
+  lead=fresh && countIn?4:0;
+  fresh=false;
+  const start=ctx.currentTime+.015;
+  schedule(pos,lead,start,true);
+  enter(start,fraction===0);
+  timer=setInterval(pump,15);
+}
+function pause(){
+  if(!playing) return;
+  clearInterval(timer);
+  bus.disconnect();
+  fresh=lead>0;
+  fraction=lead || needed.size?0:Math.min(.999,Math.max(0,1-(due-ctx.currentTime)/seconds()));
+  lead=0;
+  playing=false;
+  needed.clear();
+  render();
+}
+function change(fn){
+  const resume=playing;
+  pause();
+  fn();
+  if(resume) play();
+  else render();
+}
+function seek(bar,onset=0){
+  const stopped=!playing;
+  change(()=>{
+    pos=(bar-1)*12+onset;
+    fraction=0;
+    fresh=stopped;
+  });
+}
+function setLoop(a,b){
+  change(()=>{
+    loop=[a,b];
+    if(state().bar<a || state().bar>b){
+      pos=(a-1)*12;
+      fraction=0;
+    }
+  });
+}
+function setHands(value){change(()=>{hands=value})}
+function setTempo(value){change(()=>{tempoPct=value})}
+function setWait(value){change(()=>{wait=value})}
+function setCountIn(value){countIn=value;render()}
+function noteOn(m){
+  pump();
+  pressed.add(m);
+  if(needed.delete(m) && !needed.size) due=ctx.currentTime+seconds();
+  render();
+}
+function noteOff(m){pressed.delete(m);render()}
+function midiMessage({data:[status,key,velocity]}){
+  const kind=status & 240;
+  if(kind===144 && velocity) noteOn(key);
+  else if(kind===128 || kind===144) noteOff(key);
+  else if(kind===176 && key===64) $('pedal').hidden=velocity<64;
+}
+$('connect').onclick=async()=>{
+  try{
+    const midi=await navigator.requestMIDIAccess();
+    function refresh(){
+      const inputs=[...midi.inputs.values()].filter(i=>i.state==='connected');
+      for(const input of inputs) input.onmidimessage=midiMessage;
+      $('wait').disabled=!inputs.length;
+      $('device').textContent=inputs.length?inputs.map(i=>i.name || 'MIDI 已連接').join('、'):'找不到鍵盤，請確認 USB 連線';
+      if(!inputs.length){
+        pressed.clear();
+        $('pedal').hidden=true;
+        setWait(false);
+      }
+    }
+    midi.onstatechange=refresh;
+    refresh();
+  }catch{
+    $('device').textContent='無法連接，請確認 MIDI 權限';
+  }
+};
+$('play').onclick=()=>playing?pause():play();
+$('home').onclick=()=>seek(loop[0]);
+$('tempo').oninput=e=>setTempo(+e.target.value);
+$('volume').oninput=e=>{if(master) master.gain.value=e.target.value/100};
+$('from').onchange=e=>setLoop(+e.target.value,Math.max(+e.target.value,loop[1]));
+$('to').onchange=e=>setLoop(Math.min(loop[0],+e.target.value),+e.target.value);
+$('count').onchange=e=>setCountIn(e.target.checked);
+$('wait').onchange=e=>setWait(e.target.checked);
+for(const b of $('hands').children) b.onclick=()=>setHands(b.value);
+for(const b of $('range').children) b.onclick=()=>setRange(b.value);
+document.onkeydown=e=>{
+  if(e.altKey || e.ctrlKey || e.metaKey) return;
+  if(e.code==='Space') {if(!e.repeat) $('play').click()}
+  else if(e.code==='Home') $('home').click();
+  else if(e.code==='ArrowLeft') seek(Math.max(1,state().bar-1));
+  else if(e.code==='ArrowRight') seek(Math.min(bars.length,state().bar+1));
+  else return;
+  e.preventDefault();
+};
+setRange(range);
+window.mcml={seek,play,pause,setTempo,setHands,setLoop,setWait,setCountIn,setRange,noteOn,noteOff,state};
+</script>
+</html>
