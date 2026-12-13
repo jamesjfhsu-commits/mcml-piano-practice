@@ -32,9 +32,7 @@ aside{position:absolute;bottom:12px;right:16px;font-size:13px;color:#666}
 #feedback{position:absolute;top:14px;left:18px;max-width:calc(50% - 280px);text-align:left;line-height:1.8;font-weight:600;color:#245951}
 #feedback.fail{color:#ad2929}
 .key.error{outline:4px solid #dc2626;outline-offset:-5px}
-#metro-vol,#sync{width:105px}
-#offset{min-width:65px;font-variant-numeric:tabular-nums}
-footer small{color:#58635f}
+#metro-vol{width:105px}
 #keys{position:relative;display:flex;height:192px;margin:16px 0 38px}
 .key{position:relative;flex:1;background:linear-gradient(white 90%,#f4f4f2);border:1px solid #929591;border-radius:0 0 6px 6px;box-shadow:0 3px #b4b6b3}
 .black{position:absolute;height:60%;z-index:1;background:linear-gradient(#191a1c,#38393d);border-color:#17181a;box-shadow:0 4px #151618}
@@ -87,15 +85,14 @@ input[type=checkbox]{width:16px;height:16px}
 <label><input id="count" type="checkbox" checked>預備拍</label>
 <label><input id="wait" type="checkbox" disabled>等我彈對（整小節）</label>
 <label>拍子要求 <select id="tolerance"><option value="loose">寬鬆 ±250 ms</option><option value="normal" selected>標準 ±150 ms</option><option value="strict">嚴格 ±90 ms</option></select></label>
-<label>音量 <input id="volume" type="range" value="60"></label>
-<div class="group">鍵盤範圍 <div class="segment" id="range"><button value="song">曲子音域</button><button value="full">61 鍵</button></div></div>
 <div class="group"><button id="connect">連接 GO:KEYS 5</button><span id="device">連接後可使用等我彈對</span></div>
 </div>
 <div class="row">
+<label>音量 <input id="volume" type="range" value="60"></label>
 <label><input id="metro" type="checkbox">節拍器</label>
 <label><input id="metro-sub" type="checkbox">八分音符</label>
 <label>節拍器音量 <input id="metro-vol" type="range" value="65"></label>
-<div class="group"><label>畫面同步 <input id="sync" type="range" min="-300" max="300" step="10"><output id="offset"></output></label><small>游標比聲音快就往 + 調</small></div>
+<div class="group">鍵盤範圍 <div class="segment" id="range"><button value="song">曲子音域</button><button value="full">61 鍵</button></div></div>
 </div>
 </footer>
 <script src="practice-data.js"></script>
@@ -436,10 +433,7 @@ function setWait(value){
   });
 }
 function setSync(ms){
-  $('sync').value=ms;
-  syncMs=+$('sync').value;
-  $('offset').textContent=(syncMs>0?'+':'')+syncMs+' ms';
-  try{localStorage.setItem('mcml.syncMs',syncMs)}catch{}
+  syncMs=Math.max(-300,Math.min(300,Math.round(ms/10)*10))||0;
 }
 function setTolerance(value){
   $('tolerance').value=value;
@@ -457,8 +451,6 @@ function midiMessage({timeStamp,data:[status,key,velocity]}){
   if(kind===144 && velocity) noteOn(key,timeStamp);
   else if(kind===128 || kind===144) noteOff(key);
 }
-try{setSync(Number(localStorage.getItem('mcml.syncMs'))||0)}catch{setSync(0)}
-$('sync').oninput=e=>setSync(+e.target.value);
 $('tolerance').onchange=e=>setTolerance(e.target.value);
 $('metro-vol').oninput=()=>{if(clicks) clicks.gain.value=metronome().volume/100};
 $('connect').onclick=async()=>{
