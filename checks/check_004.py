@@ -4,7 +4,7 @@ James's feedback after the first GO:KEYS 5 session:
   1. wait mode judges a whole bar (pitch AND timing); any mistake -> the bar is played again
   2. pedal indicator removed
   3. loop 4-6 must play only bars 4-6
-  4. playhead / beat timing follows the heard audio (latency + manual sync offset)
+  4. playhead / beat timing follows the heard audio (latency; sync fixed at 0 ms, no slider since order 006)
   5. clearer metronome (accent, optional eighth subdivision, own volume)
 Run:  .venv/Scripts/python.exe checks/check_004.py      -> last line "check_004: 0 failure(s)"
 """
@@ -78,8 +78,9 @@ with sync_playwright() as p:
     check(pg.evaluate("!document.getElementById('pedal')"), "pedal indicator removed (#pedal absent)")
 
     # --- 5. metronome controls ---
-    ui = pg.evaluate("['metro','metro-sub','metro-vol','tolerance','sync'].map(id => !!document.getElementById(id))")
-    check(all(ui), f"controls #metro #metro-sub #metro-vol #tolerance #sync exist (got {ui})")
+    ui = pg.evaluate("['metro','metro-sub','metro-vol','tolerance'].map(id => !!document.getElementById(id))")
+    check(all(ui), f"controls #metro #metro-sub #metro-vol #tolerance exist (got {ui})")
+    check(pg.evaluate("!document.getElementById('sync') && !/畫面同步/.test(document.body.innerText)"), "no sync slider or 畫面同步 text on the page")
     m = pg.evaluate("mcml.state().metronome")
     check(isinstance(m, dict) and {"on", "sub", "volume"} <= set(m), f"state().metronome has on/sub/volume (got {m})")
 
@@ -106,11 +107,13 @@ with sync_playwright() as p:
     check(s["bar"] == 2 and s["loop"] == [1, 12], f"seeking outside the loop resets the loop to 1-12 (got bar {s['bar']}, loop {s['loop']})")
 
     # --- 4. sync offset ---
-    pg.evaluate("mcml.setSync(120)")
-    check(pg.evaluate("mcml.state().syncMs") == 120, "setSync(120) -> state().syncMs 120")
+    check(pg.evaluate("mcml.state().syncMs") == 0, "sync defaults to 0 ms")
+    pg.evaluate("localStorage.setItem('mcml.syncMs', '120')")
     pg.reload()
     pg.wait_for_function("window.mcml && mcml.state", timeout=10000)
-    check(pg.evaluate("mcml.state().syncMs") == 120, "sync offset is remembered after reload (localStorage)")
+    check(pg.evaluate("mcml.state().syncMs") == 0, "an old saved sync value is ignored after reload (fixed 0 ms)")
+    pg.evaluate("mcml.setSync(120)")
+    check(pg.evaluate("mcml.state().syncMs") == 120, "mcml.setSync stays as a test-only API")
     pg.evaluate("mcml.setSync(0)")
 
     # playhead consistent with barStartMs while playing (bar 1, 100%)
