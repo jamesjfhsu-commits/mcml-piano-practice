@@ -66,7 +66,8 @@ input[type=checkbox]{width:16px;height:16px}
 <header>
 <h1>Merry Christmas Mr. Lawrence｜鋼琴</h1>
 <div class="group"><b id="bar"></b><div id="beats"><i></i><i></i><i></i><i></i></div></div>
-<div id="harmony" class="group"><b id="chord"></b><em id="dynamic"></em></div>
+<div id="harmony" class="group"><b id="chord"></b><em id="dynamic"></em>
+<a href="bars.html" style="color:#245951;font:600 15px 'Microsoft JhengHei',sans-serif;margin-left:16px">和弦解說 →</a></div>
 </header>
 <nav id="bars"></nav>
 <section>
@@ -492,6 +493,8 @@ document.onkeydown=e=>{
   e.preventDefault();
 };
 setRange(range);
+const startBar=Number(new URLSearchParams(location.search).get('bar'));
+if(Number.isInteger(startBar) && startBar>=1 && startBar<=bars.length) seek(startBar);
 window.mcml={setSync,setTolerance,seek,play,pause,setTempo,setHands,setLoop,setWait,setCountIn,setRange,noteOn,noteOff,state};
 </script>
 </html>
