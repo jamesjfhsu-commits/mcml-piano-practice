@@ -29,7 +29,12 @@ figure{position:relative;width:500px;margin:auto}
 img{display:block;width:100%;height:235px}
 #playhead{position:absolute;top:0;bottom:0;width:2px;background:#dc2626cc;transform:translateX(-50%)}
 aside{position:absolute;bottom:12px;right:16px;font-size:13px;color:#666}
-#feedback{position:absolute;top:14px;left:18px;font-weight:600;color:#245951}
+#feedback{position:absolute;top:14px;left:18px;max-width:calc(50% - 280px);text-align:left;line-height:1.8;font-weight:600;color:#245951}
+#feedback.fail{color:#ad2929}
+.key.error{outline:4px solid #dc2626;outline-offset:-5px}
+#metro-vol,#sync{width:105px}
+#offset{min-width:65px;font-variant-numeric:tabular-nums}
+footer small{color:#58635f}
 #keys{position:relative;display:flex;height:192px;margin:16px 0 38px}
 .key{position:relative;flex:1;background:linear-gradient(white 90%,#f4f4f2);border:1px solid #929591;border-radius:0 0 6px 6px;box-shadow:0 3px #b4b6b3}
 .black{position:absolute;height:60%;z-index:1;background:linear-gradient(#191a1c,#38393d);border-color:#17181a;box-shadow:0 4px #151618}
@@ -63,7 +68,7 @@ input[type=checkbox]{width:16px;height:16px}
 <header>
 <h1>Merry Christmas Mr. Lawrence｜鋼琴</h1>
 <div class="group"><b id="bar"></b><div id="beats"><i></i><i></i><i></i><i></i></div></div>
-<div id="harmony" class="group"><span id="pedal" hidden>踏板</span><b id="chord"></b><em id="dynamic"></em></div>
+<div id="harmony" class="group"><b id="chord"></b><em id="dynamic"></em></div>
 </header>
 <nav id="bars"></nav>
 <section>
@@ -80,11 +85,17 @@ input[type=checkbox]{width:16px;height:16px}
 </div>
 <div class="row">
 <label><input id="count" type="checkbox" checked>預備拍</label>
-<label><input id="metro" type="checkbox">節拍器</label>
-<label><input id="wait" type="checkbox" disabled>等我彈對</label>
+<label><input id="wait" type="checkbox" disabled>等我彈對（整小節）</label>
+<label>拍子要求 <select id="tolerance"><option value="loose">寬鬆 ±250 ms</option><option value="normal" selected>標準 ±150 ms</option><option value="strict">嚴格 ±90 ms</option></select></label>
 <label>音量 <input id="volume" type="range" value="60"></label>
 <div class="group">鍵盤範圍 <div class="segment" id="range"><button value="song">曲子音域</button><button value="full">61 鍵</button></div></div>
 <div class="group"><button id="connect">連接 GO:KEYS 5</button><span id="device">連接後可使用等我彈對</span></div>
+</div>
+<div class="row">
+<label><input id="metro" type="checkbox">節拍器</label>
+<label><input id="metro-sub" type="checkbox">八分音符</label>
+<label>節拍器音量 <input id="metro-vol" type="range" value="65"></label>
+<div class="group"><label>畫面同步 <input id="sync" type="range" min="-300" max="300" step="10"><output id="offset"></output></label><small>游標比聲音快就往 + 調</small></div>
 </div>
 </footer>
 <script src="practice-data.js"></script>
@@ -98,13 +109,16 @@ const ticks = bars.map(({bar}) => Array.from({length:12}, (_,i) => {
   return {bar, onset:i, lit, attacks:lit.filter(n => n.onset===i)};
 })).flat();
 let pos=0, playing=false, tempoPct=50, hands='both', loop=[1,12], wait=false, countIn=true, range='song';
-const pressed=new Set(), needed=new Set();
+const pressed=new Set();
+let syncMs=0, tolMs=150, attempt=1, lastResult=null, events=[];
+const metronome=()=>({on:wait || $('metro').checked,sub:$('metro-sub').checked,volume:+$('metro-vol').value});
 const shown = n => hands==='both' || hands===n.hand;
 const seconds = () => 20 / (meta.tempo_dotted_quarter * tempoPct/100);
 const next = p => p+1===loop[1]*12 || p+1===ticks.length ? (loop[0]-1)*12 : p+1;
 function state(){
   const {bar,onset,lit}=ticks[pos];
   return {bar,onset,playing,tempoPct,secondsPerBar:12*seconds(),hands,loop:[...loop],wait,countIn,range,
+    syncMs,tolMs,attempt,lastResult,metronome:metronome(),barStartMs:playing?heard(start):null,
     lit:lit.filter(shown).map(({midi,hand})=>({midi,hand})),pressed:[...pressed],
     chord:bars[bar-1].chords.findLast(c=>c.onset<=onset).name};
 }
@@ -147,8 +161,12 @@ function render(){
   $('bar').textContent='第 '+bar+' 小節 / '+bars.length;
   $('chord').textContent=flat(chord);
   $('dynamic').textContent=bars.slice(0,bar).findLast(b=>b.dynamic)?.dynamic || '';
-  $('feedback').textContent=lead?'預備拍 '+(5-lead)+' / 4':needed.size?'等我彈對 · 還差 '+needed.size+' 音':'';
-  Array.from($('beats').children).forEach((el,i)=>el.classList.toggle('active',i===(lead?4-lead:Math.floor(onset/3))));
+  const r=lastResult, failed=r && !r.ok;
+  $('feedback').classList.toggle('fail',!!failed);
+  $('feedback').textContent=failed?
+    `✗ 第 ${r.bar} 小節：錯音 ${r.wrong.length}、漏音 ${r.missed.length}、不準 ${r.offTime.length} — 再彈一次（第 ${attempt} 次）`:
+    r?`✓ 第 ${r.bar} 小節通過`:lead?'預備拍 '+(5-lead)+' / 4':'';
+  Array.from($('beats').children).forEach((el,i)=>el.classList.toggle('active',playing && i===beat));
   Array.from($('bars').children).forEach((el,i)=>{
     el.className=i+1===bar?'current':i+1>=loop[0] && i+1<=loop[1]?'loop':'';
   });
@@ -168,6 +186,7 @@ function render(){
       k.classList.toggle('next-'+hand,preview?.hand===hand);
     }
     k.classList.toggle('pressed',pressed.has(m));
+    k.classList.toggle('error',!!(failed && lead && (r.missed.includes(m)||r.wrong.includes(m))));
     k.lastElementChild.innerHTML=n?flat(n.name.replace(/\d/g,''))+'<small>'+(n.hand==='R'?'右':'左')+'</small>':'';
   }
   $('play').textContent=playing?'❚❚':'▶';
@@ -182,11 +201,21 @@ function render(){
   }
 }
 
-// Queue at most one eighth ahead. Only advance the display when its audio is due.
-let ctx, master, bus, due, queued, lead=0, timer, fraction=0, fresh=true;
+// Audio runs ahead of the display. Anchor each transport run to one output timestamp.
+let ctx, master, bus, clicks, start, origin, cursor, timer;
+let lead=0, beat=-1, fraction=0, fresh=true, pendingBar=null, firstOnset=0;
+function heard(time){
+  return origin+time*1000+syncMs;
+}
+function outputOrigin(){
+  const stamp=ctx.getOutputTimestamp?.();
+  if(stamp?.contextTime>0 && stamp.performanceTime>0)
+    return stamp.performanceTime-1000*stamp.contextTime;
+  return performance.now()+1000*((ctx.outputLatency||0)+(ctx.baseLatency||0)-ctx.currentTime);
+}
 function voice(hz,time,length,level,click=false){
   const gain=ctx.createGain();
-  gain.connect(bus);
+  gain.connect(click?clicks:bus);
   const end=time+length;
   gain.gain.setValueAtTime(0,time);
   gain.gain.linearRampToValueAtTime(level,time+.008);
@@ -195,7 +224,7 @@ function voice(hz,time,length,level,click=false){
   for(const cents of click?[0]:[-3,3]){
     const osc=ctx.createOscillator();
     osc.frequency.value=hz;
-    osc.type=click?'sine':'triangle';
+    osc.type=click?'square':'triangle';
     osc.detune.value=cents;
     osc.connect(gain);
     osc.start(time);
@@ -204,43 +233,121 @@ function voice(hz,time,length,level,click=false){
 }
 function schedule(p,count,time,restart=false){
   const {onset,lit,attacks}=ticks[p];
-  if(count || ($('metro').checked && onset%3===0))
-    voice((count?count===4:onset===0)?1350:950,time,.055,.17,true);
+  const metro=metronome();
+  if(count || (metro.on && (onset%3===0 || metro.sub))){
+    const accent=count?count===4:onset===0;
+    const sub=!count && onset%3!==0;
+    voice(accent?1550:sub?740:1050,time,sub ? .018 : .04,accent ? .32 : sub ? .055 : .16,true);
+  }
   if(count) return;
   for(const n of restart?lit:attacks){
+    if(wait && shown(n)) continue;
     const length=(n.onset+n.dur-onset-(restart?fraction:0))*seconds();
     voice(440*2**((n.midi-69)/12),time,length,shown(n) ? .065 : .026);
   }
 }
-function enter(time,requireAttack=true){
-  needed.clear();
-  if(wait && !lead && requireAttack)
-    for(const n of ticks[pos].attacks.filter(shown)) needed.add(n.midi);
-  due=time+(lead?3:1-fraction)*seconds();
-  queued=null;
-  render();
+// Match in time order per pitch, reserving in-tolerance pairs before diagnosing misses.
+function judge(bar,begin,end){
+  const played=events.filter(e=>e.t>=begin-tolMs && e.t<end-tolMs).sort((a,b)=>a.t-b.t);
+  let pending=notes.filter(n=>n.bar===bar && shown(n)).sort((a,b)=>a.onset-b.onset);
+  function match(limit){
+    return pending.filter(n=>{
+      const target=begin+n.onset*seconds()*1000;
+      const i=played.findIndex(e=>e.m===n.midi && Math.abs(e.t-target)<=limit);
+      if(i<0) return true;
+      played.splice(i,1);
+      return false;
+    });
+  }
+  pending=match(tolMs);
+  const absent=match(3000*seconds());
+  const missed=absent.map(n=>n.midi);
+  const offTime=pending.filter(n=>!absent.includes(n)).map(n=>n.midi);
+  const wrong=played.map(e=>e.m);
+  return {bar,attempt,ok:!pending.length && !wrong.length,missed,wrong,offTime};
 }
 function movePlayhead(){
   const {bar,onset}=ticks[pos];
   const {bbox:{x0,x1},onsets_x:xs}=bars[bar-1];
-  const t=!playing ? fraction : lead || needed.size ? 0 :
-    Math.max(0,Math.min(1,1-(due-ctx.currentTime)/seconds()));
-  const x=xs[onset]+t*((xs[onset+1] ?? x1)-xs[onset]);
+  const x=xs[onset]+fraction*((xs[onset+1] ?? x1)-xs[onset]);
   $('playhead').style.left=(x-x0)/(x1-x0)*100+'%';
 }
+function beginRun(count){
+  bus=ctx.createGain();
+  bus.connect(master);
+  clicks=ctx.createGain();
+  clicks.connect(ctx.destination);
+  clicks.gain.value=metronome().volume/100;
+  origin=outputOrigin();
+  lead=count?4:0;
+  beat=-1;
+  const first=ctx.currentTime+.035+Math.max(0,-syncMs/1000);
+  firstOnset=ticks[pos].onset;
+  cursor=firstOnset-(count?12:0);
+  start=first-(cursor+fraction)*seconds();
+  schedule(pos,lead,first,true);
+  cursor+=count?3:1;
+  render();
+}
+function silence(){
+  bus.disconnect();
+  clicks.disconnect();
+}
 function pump(){
-  if(!playing || needed.size) return;
-  const now=ctx.currentTime;
-  if(!queued && now+.1>=due){
-    queued={p:lead?pos:next(pos),count:Math.max(0,lead-1)};
-    schedule(queued.p,queued.count,Math.max(now,due),lead===1);
+  if(!playing) return;
+  const now=performance.now(), step=seconds(), begin=heard(start), end=heard(start+12*step);
+  const bar=ticks[pos].bar, base=(bar-1)*12, following=next(base+11);
+  // Once the input window closes we can queue the next downbeat on a likely pass.
+  // Recheck at the deadline to include delayed MIDI callbacks.
+  if(pendingBar && now>=pendingBar.end+tolMs){
+    const old=pendingBar;
+    pendingBar=null;
+    lastResult={...judge(old.bar,old.begin,old.end),attempt:old.attempt};
+    events=events.filter(e=>e.t>=old.end-tolMs);
+    if(!lastResult.ok){
+      silence();
+      events=[];
+      attempt=old.attempt+1;
+      pos=(old.bar-1)*12;
+      fraction=0;
+      beginRun(true);
+      return;
+    }
+    render();
   }
-  if(now>=due){
-    pos=queued.p;
-    lead=queued.count;
+  if(now>=end && !pendingBar){
+    if(wait) pendingBar={bar,begin,end,attempt};
+    if(wait && !judge(bar,begin,end).ok) return;
+    attempt=1;
+    firstOnset=0;
+    start+=12*step;
+    cursor=Math.max(0,cursor-12);
+    pos=following;
     fraction=0;
-    enter(Math.max(due,now-.05));
-  } else movePlayhead();
+    beat=-1;
+    pump();
+    return;
+  }
+  while(start+cursor*step<=ctx.currentTime+Math.max(.12,-syncMs/1000+.03)){
+    if(cursor>=12 && wait && !judge(bar,begin,end).ok) break;
+    const count=lead && cursor<firstOnset?(firstOnset-cursor)/3:0;
+    const p=count?pos:cursor<12?base+cursor:following+cursor-12;
+    const time=start+cursor*step;
+    if(time>=ctx.currentTime-.03) schedule(p,count,time);
+    cursor+=count?3:1;
+  }
+  const k=(now-begin)/(step*1000);
+  const index=Math.min(11,Math.max(firstOnset,Math.floor(k)));
+  const relative=k-firstOnset;
+  const dot=relative<0?(lead && relative>=-12?4+Math.floor(relative/3):-1):Math.floor(index/3);
+  const changed=pos!==base+index || beat!==dot || (lead && relative>=0);
+  if(relative>=0) lead=0;
+  else if(lead && dot>=0) lead=4-dot;
+  beat=dot;
+  pos=base+index;
+  fraction=Math.max(0,Math.min(1,k-index));
+  if(changed) render();
+  else movePlayhead();
 }
 function play(){
   if(playing) return;
@@ -252,29 +359,30 @@ function play(){
   }
   ctx.resume();
   playing=true;
-  bus=ctx.createGain();
-  bus.connect(master);
-  lead=fresh && countIn?4:0;
+  if(wait){
+    pos-=ticks[pos].onset;
+    fraction=0;
+  }
+  beginRun(fresh && countIn);
   fresh=false;
-  const start=ctx.currentTime+.015;
-  schedule(pos,lead,start,true);
-  enter(start,fraction===0);
-  timer=setInterval(pump,15);
+  timer=setInterval(pump,12);
 }
 function pause(){
   if(!playing) return;
   clearInterval(timer);
-  bus.disconnect();
+  silence();
   fresh=lead>0;
-  fraction=lead || needed.size?0:Math.min(.999,Math.max(0,1-(due-ctx.currentTime)/seconds()));
   lead=0;
   playing=false;
-  needed.clear();
+  pendingBar=null;
+  events=[];
   render();
 }
 function change(fn){
   const resume=playing;
   pause();
+  lastResult=null;
+  attempt=1;
   fn();
   if(resume) play();
   else render();
@@ -282,6 +390,7 @@ function change(fn){
 function seek(bar,onset=0){
   const stopped=!playing;
   change(()=>{
+    if(bar<loop[0] || bar>loop[1]) loop=[1,bars.length];
     pos=(bar-1)*12+onset;
     fraction=0;
     fresh=stopped;
@@ -290,29 +399,46 @@ function seek(bar,onset=0){
 function setLoop(a,b){
   change(()=>{
     loop=[a,b];
-    if(state().bar<a || state().bar>b){
-      pos=(a-1)*12;
-      fraction=0;
-    }
+    pos=(a-1)*12;
+    fraction=0;
+    fresh=!playing;
   });
 }
 function setHands(value){change(()=>{hands=value})}
 function setTempo(value){change(()=>{tempoPct=value})}
-function setWait(value){change(()=>{wait=value})}
+function setWait(value){
+  change(()=>{
+    wait=value;
+    $('metro').disabled=wait;
+    if(wait) $('metro').checked=true;
+  });
+}
+function setSync(ms){
+  $('sync').value=ms;
+  syncMs=+$('sync').value;
+  $('offset').textContent=(syncMs>0?'+':'')+syncMs+' ms';
+  try{localStorage.setItem('mcml.syncMs',syncMs)}catch{}
+}
+function setTolerance(value){
+  $('tolerance').value=value;
+  tolMs={loose:250,normal:150,strict:90}[value];
+}
 function setCountIn(value){countIn=value;render()}
-function noteOn(m){
-  pump();
+function noteOn(m,t=performance.now()){
+  if(playing && wait) events.push({m,t});
   pressed.add(m);
-  if(needed.delete(m) && !needed.size) due=ctx.currentTime+seconds();
   render();
 }
 function noteOff(m){pressed.delete(m);render()}
-function midiMessage({data:[status,key,velocity]}){
+function midiMessage({timeStamp,data:[status,key,velocity]}){
   const kind=status & 240;
-  if(kind===144 && velocity) noteOn(key);
+  if(kind===144 && velocity) noteOn(key,timeStamp);
   else if(kind===128 || kind===144) noteOff(key);
-  else if(kind===176 && key===64) $('pedal').hidden=velocity<64;
 }
+try{setSync(Number(localStorage.getItem('mcml.syncMs'))||0)}catch{setSync(0)}
+$('sync').oninput=e=>setSync(+e.target.value);
+$('tolerance').onchange=e=>setTolerance(e.target.value);
+$('metro-vol').oninput=()=>{if(clicks) clicks.gain.value=metronome().volume/100};
 $('connect').onclick=async()=>{
   try{
     const midi=await navigator.requestMIDIAccess();
@@ -323,7 +449,6 @@ $('connect').onclick=async()=>{
       $('device').textContent=inputs.length?inputs.map(i=>i.name || 'MIDI 已連接').join('、'):'找不到鍵盤，請確認 USB 連線';
       if(!inputs.length){
         pressed.clear();
-        $('pedal').hidden=true;
         setWait(false);
       }
     }
@@ -353,6 +478,6 @@ document.onkeydown=e=>{
   e.preventDefault();
 };
 setRange(range);
-window.mcml={seek,play,pause,setTempo,setHands,setLoop,setWait,setCountIn,setRange,noteOn,noteOff,state};
+window.mcml={setSync,setTolerance,seek,play,pause,setTempo,setHands,setLoop,setWait,setCountIn,setRange,noteOn,noteOff,state};
 </script>
 </html>
