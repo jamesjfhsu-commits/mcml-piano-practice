@@ -103,7 +103,7 @@ with sync_playwright() as p:
     check(2.3 < span < 2.9, f"bar 17 (4/4) lasts ~2.67 s at 100% (got {span:.2f} s)")
 
     # --- 4. count-in in a 4/4 bar is 4 quarter beats ---
-    pg.evaluate("mcml.setCountIn(true); mcml.setLoop(17, 17)")
+    pg.evaluate("mcml.setCountIn(true); mcml.setLoop(17, 17); mcml.seek(17)")  # seek while stopped = fresh start with count-in
     t_play = now_ms()
     pg.evaluate("mcml.play()")
     ok = wait_for(pg, "mcml.state().barStartMs !== null", 5)
