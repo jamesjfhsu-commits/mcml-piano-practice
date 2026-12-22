@@ -197,7 +197,7 @@ function render(){
     }
     k.classList.toggle('octave-up',n?.midi<m);
     k.classList.toggle('octave-down',n?.midi>m);
-    k.classList.toggle('pressed',pressed.has(m) || (n && pressed.has(n.midi)));
+    k.classList.toggle('pressed',!!(pressed.has(m) || (n && pressed.has(n.midi))));
     k.classList.toggle('error',!!(failed && lead && (r.missed.map(keyFor).includes(m)||r.wrong.map(keyFor).includes(m))));
     k.lastElementChild.innerHTML=n?flat(n.name.replace(/\d/g,''))+'<small>'+(n.hand==='R'?'右':'左')+'</small>':'';
   }
