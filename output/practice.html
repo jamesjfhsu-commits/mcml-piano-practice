@@ -147,8 +147,9 @@ let keyboardLow, keyboardHigh;
 function matchKeyboard(bar){
   let low=36, high=96;
   if(range==='song'){
-    const section=1+8*Math.floor((bar-1)/8);
-    const [first,last]=loop[1]-loop[0]<8 ? loop : [section,section+7];
+    const sectionBars=16;
+    const section=1+sectionBars*Math.floor((bar-1)/sectionBars);
+    const [first,last]=loop[1]-loop[0]<sectionBars ? loop : [section,section+sectionBars-1];
     const pitches=notes.filter(n=>n.bar>=first && n.bar<=last).map(n=>keyFor(n.midi));
     if(pitches.length){
       low=Math.min(...pitches);
