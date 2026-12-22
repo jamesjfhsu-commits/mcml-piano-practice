@@ -273,7 +273,7 @@ def check_musicxml():
     (ok if t17 == ("4", "4") else fail)(f"measure 17: time 4/4 (got {t17})")
     c17 = [(c.get("number"), c.findtext("sign")) for m in ms[15:17] for at in m.findall("attributes") for c in at.findall("clef")]
     (ok if ("2", "F") in c17 else fail)(f"staff 2 switches to bass clef for measure 17 (got {c17})")
-    octs = [o for m in ms[:12] for d in m.iter("octave-shift")]
+    octs = [d for m in ms[:12] for d in m.iter("octave-shift")]
     (ok if octs else fail)("8va (octave-shift) written for bars 1-12")
     ties = sum(1 for m in ms for _ in m.iter("tie"))
     (ok if ties > 0 else fail)(f"ties written ({ties})")
