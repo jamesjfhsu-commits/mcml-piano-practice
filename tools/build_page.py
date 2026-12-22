@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 def render_bar(bar):
     n = bar["bar"]
-    chord = escape(bar["chord"].replace("b", "♭"))
+    chord = escape(bar["chord"])
     tips = "".join(f"<li>{escape(tip)}</li>" for tip in bar["tips"])
     return f"""<section id="bar-{n}">
     <div class="row">
@@ -72,4 +72,7 @@ def build(notes, score, output):
 
 
 if __name__ == "__main__":
-    build(*map(Path, sys.argv[1:]))
+    if len(sys.argv) == 1:
+        build(ROOT / "output/notes.json", ROOT / "input/score.pdf", ROOT / "output")
+    else:
+        build(*map(Path, sys.argv[1:]))

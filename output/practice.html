@@ -4,7 +4,7 @@
 <title>Merry Christmas Mr. Lawrence｜鋼琴</title>
 <style>
 *{box-sizing:border-box}
-body{margin:20px;background:#f7f7f5;color:#222;font:15px "Segoe UI","Microsoft JhengHei",sans-serif;accent-color:#245951}
+body{margin:6px 20px;background:#f7f7f5;color:#222;font:15px "Segoe UI","Microsoft JhengHei",sans-serif;accent-color:#245951}
 header,.row,.group,nav,#beats{display:flex;align-items:center;gap:10px}
 header,.row{justify-content:space-between}
 header{height:54px;display:grid;grid-template-columns:1fr auto 1fr}
@@ -18,8 +18,8 @@ h1{font:600 21px Georgia,"Microsoft JhengHei",serif}
 #dynamic{font:bold italic 28px Georgia}
 button,select{border:1px solid #cccfc9;border-radius:7px;background:white;color:inherit;padding:6px 10px;font:inherit;cursor:pointer}
 button:hover,select:hover{border-color:#245951}
-nav{gap:5px;margin:9px 0 12px}
-nav button{flex:1;padding:2px;font-weight:600}
+nav{display:grid;grid-template-columns:repeat(16,1fr);align-items:stretch;gap:5px;margin:5px 0 8px}
+nav button{min-width:0;overflow-wrap:anywhere;padding:2px;font-weight:600}
 nav small{display:block;font-size:13px;font-weight:400}
 .loop{background:#e4eeea;border-color:#d3e2dc}
 .current,#play{background:#20574f;color:white;border-color:#20574f}
@@ -33,7 +33,7 @@ aside{position:absolute;bottom:12px;right:16px;font-size:13px;color:#666}
 #feedback.fail{color:#ad2929}
 .key.error{outline:4px solid #dc2626;outline-offset:-5px}
 #metro-vol{width:105px}
-#keys{position:relative;display:flex;height:192px;margin:16px 0 38px}
+#keys{position:relative;display:flex;height:156px;margin:10px 0 32px}
 .key{position:relative;flex:1;background:linear-gradient(white 90%,#f4f4f2);border:1px solid #929591;border-radius:0 0 6px 6px;box-shadow:0 3px #b4b6b3}
 .black{position:absolute;height:60%;z-index:1;background:linear-gradient(#191a1c,#38393d);border-color:#17181a;box-shadow:0 4px #151618}
 .next-R{background:#c9d8fa}
@@ -43,12 +43,14 @@ aside{position:absolute;bottom:12px;right:16px;font-size:13px;color:#666}
 .key strong,.key span,.pressed:after{position:absolute;left:50%;transform:translateX(-50%)}
 .key strong{bottom:19px;color:white;font-size:16px;text-align:center;line-height:1.35;white-space:nowrap}
 .key small{display:block;font-size:13px}
+.octave-up strong:before,.octave-down strong:before{display:block;content:"\2193 8"}
+.octave-down strong:before{content:"\2191 8"}
 .full .key strong{font-size:12px}
 .key span{top:calc(100% + 6px);font-size:13px;color:#565d5b;font-weight:600}
 .pressed{outline:4px solid #16a34a;outline-offset:-5px}
 .pressed:after{content:"";bottom:7px;background:#16a34a;border:1px solid white;width:8px;height:8px;border-radius:50%}
 footer{padding:10px 14px}
-.row+.row{border-top:1px solid #eee;margin-top:9px;padding-top:9px}
+.row+.row{border-top:1px solid #eee;margin-top:5px;padding-top:5px}
 label{display:inline-flex;align-items:center;gap:5px}
 input{cursor:pointer;margin:0}
 input[type=checkbox]{width:16px;height:16px}
@@ -102,24 +104,27 @@ input[type=checkbox]{width:16px;height:16px}
 const $ = id => document.getElementById(id);
 const {bars, notes, crops, meta} = window.MCML_DATA;
 const flat = name => name.replaceAll('b','♭');
-const ticks = bars.map(({bar}) => Array.from({length:12}, (_,i) => {
+const starts=[0];
+for(const b of bars) starts.push(starts.at(-1)+b.eighths);
+const ticks = bars.flatMap(({bar,eighths}) => Array.from({length:eighths}, (_,i) => {
   const lit = notes.filter(n => n.bar===bar && n.onset<=i && i<n.onset+n.dur);
-  return {bar, onset:i, lit, attacks:lit.filter(n => n.onset===i)};
-})).flat();
-let pos=0, playing=false, tempoPct=50, hands='both', loop=[1,12], wait=false, countIn=true, range='song';
+  return {bar, onset:i, beatEighths:eighths/4, lit, attacks:lit.filter(n => !n.tied && n.onset===i)};
+}));
+let pos=0, playing=false, tempoPct=50, hands='both', loop=[1,bars.length], wait=false, countIn=true, range='song';
 const pressed=new Set();
 let syncMs=0, tolMs=150, attempt=1, lastResult=null, events=[];
 const metronome=()=>({on:wait || $('metro').checked,sub:$('metro-sub').checked,volume:+$('metro-vol').value});
 const shown = n => hands==='both' || hands===n.hand;
 const seconds = () => 20 / (meta.tempo_dotted_quarter * tempoPct/100);
-const next = p => p+1===loop[1]*12 || p+1===ticks.length ? (loop[0]-1)*12 : p+1;
+const next = p => p+1===starts[loop[1]] || p+1===ticks.length ? starts[loop[0]-1] : p+1;
 function state(){
   const {bar,onset,lit}=ticks[pos];
-  return {bar,onset,playing,tempoPct,secondsPerBar:12*seconds(),hands,loop:[...loop],wait,countIn,range,
+  const {time,eighths}=bars[bar-1];
+  return {bar,onset,time,beatEighths:ticks[pos].beatEighths,playing,tempoPct,secondsPerBar:eighths*seconds(),hands,loop:[...loop],wait,countIn,range,
     syncMs,tolMs,attempt,lastResult,metronome:metronome(),audioOriginMs:origin,
     barStartMs:playing && !starting?heard(start):null,
     lit:lit.filter(shown).map(({midi,hand})=>({midi,hand})),pressed:[...pressed],
-    chord:bars[bar-1].chords.findLast(c=>c.onset<=onset).name};
+    chord:bars[bar-1].chords.findLast(c=>c.onset<=onset)?.name ?? ""};
 }
 for(const b of bars){
   const button=document.createElement('button');
@@ -129,13 +134,19 @@ for(const b of bars){
   for(const id of ['from','to']) $(id).add(new Option(b.bar,b.bar));
 }
 const keys=new Map();
+function keyFor(m){
+  while(m<36) m+=12;
+  while(m>96) m-=12;
+  return m;
+}
 function setRange(value){
   range=value;
   keys.clear();
   const root=$('keys');
   root.replaceChildren();
-  root.classList.toggle('full',range==='full');
-  const low=range==='full'?36:65;
+  const pitches=notes.filter(n=>n.bar>=loop[0] && n.bar<=loop[1]).map(n=>Math.min(n.midi,keyFor(n.midi)));
+  const low=range==='full'?36:Math.max(36,12*Math.floor(Math.min(96,...pitches)/12));
+  root.classList.toggle('full',low===36);
   const black=m=>[1,3,6,8,10].includes(m%12);
   const width=100/Array.from({length:97-low},(_,i)=>i+low).filter(m=>!black(m)).length;
   let whites=0;
@@ -156,7 +167,7 @@ function setRange(value){
   render();
 }
 function render(){
-  const {bar,onset,chord}=state();
+  const {bar,onset,chord,beatEighths}=state();
   $('bar').textContent='第 '+bar+' 小節 / '+bars.length;
   $('chord').textContent=flat(chord);
   $('dynamic').textContent=bars.slice(0,bar).findLast(b=>b.dynamic)?.dynamic || '';
@@ -176,21 +187,23 @@ function render(){
   }
   movePlayhead();
   let p=next(pos);
-  while(p!==pos && !ticks[p].attacks.some(shown) && p!==(loop[1]*12-1)) p=next(p);
+  while(p!==pos && !ticks[p].attacks.some(shown) && p!==(starts[loop[1]]-1)) p=next(p);
   for(const [m,k] of keys){
-    const n=ticks[pos].lit.find(n=>n.midi===m && shown(n));
-    const preview=ticks[p].attacks.find(n=>n.midi===m && shown(n));
+    const n=ticks[pos].lit.find(n=>keyFor(n.midi)===m && shown(n));
+    const preview=ticks[p].attacks.find(n=>keyFor(n.midi)===m && shown(n));
     for(const hand of ['R','L']){
       k.classList.toggle('target-'+hand,n?.hand===hand);
       k.classList.toggle('next-'+hand,preview?.hand===hand);
     }
-    k.classList.toggle('pressed',pressed.has(m));
-    k.classList.toggle('error',!!(failed && lead && (r.missed.includes(m)||r.wrong.includes(m))));
+    k.classList.toggle('octave-up',n?.midi<m);
+    k.classList.toggle('octave-down',n?.midi>m);
+    k.classList.toggle('pressed',pressed.has(m) || (n && pressed.has(n.midi)));
+    k.classList.toggle('error',!!(failed && lead && (r.missed.map(keyFor).includes(m)||r.wrong.map(keyFor).includes(m))));
     k.lastElementChild.innerHTML=n?flat(n.name.replace(/\d/g,''))+'<small>'+(n.hand==='R'?'右':'左')+'</small>':'';
   }
   $('play').textContent=playing?'❚❚':'▶';
   $('tempo').value=tempoPct;
-  $('speed').textContent=tempoPct+'%　附點四分音符 = '+ +(meta.tempo_dotted_quarter*tempoPct/100).toFixed(1);
+  $('speed').textContent=tempoPct+'%　'+(beatEighths===3?'附點':'')+'四分音符 = '+ +(60/(beatEighths*seconds())).toFixed(1);
   $('from').value=loop[0];
   $('to').value=loop[1];
   $('count').checked=countIn;
@@ -232,28 +245,33 @@ function voice(hz,time,length,level,click=false){
   }
 }
 function schedule(p,count,time,restart=false){
-  const {onset,lit,attacks}=ticks[p];
+  const {bar,onset,lit,attacks,beatEighths}=ticks[p];
   const metro=metronome();
-  if(count || (metro.on && (onset%3===0 || metro.sub))){
+  if(count || (metro.on && (onset%beatEighths===0 || metro.sub))){
     const accent=count?count===4:onset===0;
-    const sub=!count && onset%3!==0;
+    const sub=!count && onset%beatEighths!==0;
     voice(accent?1550:sub?740:1050,time,sub ? .018 : .04,accent ? .32 : sub ? .055 : .16,true);
   }
   if(count) return;
   for(const n of restart?lit:attacks){
     if(wait && shown(n)) continue;
-    const length=(n.onset+n.dur-onset-(restart?fraction:0))*seconds();
+    let remaining=n.onset+n.dur-onset;
+    if(bar<loop[1] && n.onset+n.dur===bars[bar-1].eighths){
+      const tie=ticks[starts[bar]].lit.find(t=>t.tied && t.hand===n.hand && t.midi===n.midi);
+      if(tie) remaining+=tie.dur;
+    }
+    const length=(remaining-(restart?fraction:0))*seconds();
     voice(440*2**((n.midi-69)/12),time,length,shown(n) ? .065 : .026);
   }
 }
 // Match in time order per pitch, reserving in-tolerance pairs before diagnosing misses.
 function judge(bar,begin,end){
   const played=events.filter(e=>e.t>=begin-tolMs && e.t<end-tolMs).sort((a,b)=>a.t-b.t);
-  let pending=notes.filter(n=>n.bar===bar && shown(n)).sort((a,b)=>a.onset-b.onset);
+  let pending=notes.filter(n=>n.bar===bar && !n.tied && shown(n)).sort((a,b)=>a.onset-b.onset);
   function match(limit){
     return pending.filter(n=>{
       const target=begin+n.onset*seconds()*1000;
-      const i=played.findIndex(e=>e.m===n.midi && Math.abs(e.t-target)<=limit);
+      const i=played.findIndex(e=>(e.m===n.midi || e.m===keyFor(n.midi)) && Math.abs(e.t-target)<=limit);
       if(i<0) return true;
       played.splice(i,1);
       return false;
@@ -282,10 +300,11 @@ function beginRun(count){
   beat=-1;
   const first=ctx.currentTime+.035+Math.max(0,-syncMs/1000);
   firstOnset=ticks[pos].onset;
-  cursor=firstOnset-(count?12:0);
+  const {beatEighths}=ticks[pos];
+  cursor=firstOnset-(count?4*beatEighths:0);
   start=first-(cursor+fraction)*seconds();
   schedule(pos,lead,first,true);
-  cursor+=count?3:1;
+  cursor+=count?beatEighths:1;
   render();
 }
 function silence(){
@@ -296,8 +315,10 @@ function pump(){
   if(!playing) return;
   const sample=outputOrigin();
   if(sample!==null) origin+=(sample-origin)*.25;
-  const now=performance.now(), step=seconds(), begin=heard(start), end=heard(start+12*step);
-  const bar=ticks[pos].bar, base=(bar-1)*12, following=next(base+11);
+  const {bar,beatEighths}=ticks[pos];
+  const {eighths}=bars[bar-1];
+  const now=performance.now(), step=seconds(), begin=heard(start), end=heard(start+eighths*step);
+  const base=starts[bar-1], following=next(starts[bar]-1);
   // Once the input window closes we can queue the next downbeat on a likely pass.
   // Recheck at the deadline to include delayed MIDI callbacks.
   if(pendingBar && now>=pendingBar.end+tolMs){
@@ -309,7 +330,7 @@ function pump(){
       silence();
       events=[];
       attempt=old.attempt+1;
-      pos=(old.bar-1)*12;
+      pos=starts[old.bar-1];
       fraction=0;
       beginRun(true);
       return;
@@ -321,8 +342,8 @@ function pump(){
     if(wait && !judge(bar,begin,end).ok) return;
     attempt=1;
     firstOnset=0;
-    start+=12*step;
-    cursor=Math.max(0,cursor-12);
+    start+=eighths*step;
+    cursor=Math.max(0,cursor-eighths);
     pos=following;
     fraction=0;
     beat=-1;
@@ -330,17 +351,17 @@ function pump(){
     return;
   }
   while(start+cursor*step<=ctx.currentTime+Math.max(.12,-syncMs/1000+.03)){
-    if(cursor>=12 && wait && !judge(bar,begin,end).ok) break;
-    const count=lead && cursor<firstOnset?(firstOnset-cursor)/3:0;
-    const p=count?pos:cursor<12?base+cursor:following+cursor-12;
+    if(cursor>=eighths && wait && !judge(bar,begin,end).ok) break;
+    const count=lead && cursor<firstOnset?(firstOnset-cursor)/beatEighths:0;
+    const p=count?pos:cursor<eighths?base+cursor:following+cursor-eighths;
     const time=start+cursor*step;
     if(time>=ctx.currentTime-.03) schedule(p,count,time);
-    cursor+=count?3:1;
+    cursor+=count?beatEighths:1;
   }
   const k=(now-begin)/(step*1000);
-  const index=Math.min(11,Math.max(firstOnset,Math.floor(k)));
+  const index=Math.min(eighths-1,Math.max(firstOnset,Math.floor(k)));
   const relative=k-firstOnset;
-  const dot=relative<0?(lead && relative>=-12?4+Math.floor(relative/3):-1):Math.floor(index/3);
+  const dot=relative<0?(lead && relative>=-eighths?4+Math.floor(relative/beatEighths):-1):Math.floor(index/beatEighths);
   const changed=pos!==base+index || beat!==dot || (lead && relative>=0);
   if(relative>=0) lead=0;
   else if(lead && dot>=0) lead=4-dot;
@@ -410,8 +431,11 @@ function change(fn){
 function seek(bar,onset=0){
   const stopped=!playing;
   change(()=>{
-    if(bar<loop[0] || bar>loop[1]) loop=[1,bars.length];
-    pos=(bar-1)*12+onset;
+    pos=starts[bar-1]+onset;
+    if(bar<loop[0] || bar>loop[1]){
+      loop=[1,bars.length];
+      setRange(range);
+    }
     fraction=0;
     fresh=stopped;
   });
@@ -419,7 +443,8 @@ function seek(bar,onset=0){
 function setLoop(a,b){
   change(()=>{
     loop=[a,b];
-    pos=(a-1)*12;
+    pos=starts[a-1];
+    setRange(range);
     fraction=0;
     fresh=!playing;
   });
