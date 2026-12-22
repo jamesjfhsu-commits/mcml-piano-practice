@@ -156,7 +156,7 @@ with sync_playwright() as p:
     check("target-L" in cls and "octave-up" in cls, f"bar 24 onset 6: Ab1 shown on the Ab2 key with class octave-up (got '{cls}')")
     pg.evaluate("mcml.setLoop(17, 32); mcml.setRange('song')")
     keys = pg.evaluate("[...document.querySelectorAll('[data-midi]')].map(e => +e.dataset.midi)")
-    check((min(keys), max(keys)) == song_range(17, 24), f"song range at bar 17 with loop 17-32 = section 17-24 {song_range(17, 24)} (got {min(keys)}..{max(keys)})")
+    check((min(keys), max(keys)) == song_range(17, 32), f"song range at bar 17 with loop 17-32 = bars 17-32 {song_range(17, 32)} (got {min(keys)}..{max(keys)})")
     for label, swap in (("played as Ab2 (44)", {32: 44}), ("played as Ab1 (32, keyboard octave down)", {})):
         pg.evaluate("mcml.setCountIn(false); mcml.setTempo(100); mcml.setHands('L'); mcml.setLoop(24, 24); mcml.setWait(true); mcml.play()")
         wait_for(pg, "mcml.state().barStartMs !== null", 3)
@@ -168,10 +168,10 @@ with sync_playwright() as p:
         check(ok and res["ok"] and res["bar"] == 24, f"bar 24 LH passes with the low note {label} (got {res})")
         pg.evaluate("mcml.pause(); mcml.setWait(false)")
 
-    # --- 8. song range follows the 8-bar section (order 012) ---
+    # --- 8. song range follows the 16-bar section (order 013; was 8 bars in 012) ---
     KEYS = "(() => { const k = [...document.querySelectorAll('[data-midi]')].map(e => +e.dataset.midi); return [Math.min(...k), Math.max(...k)]; })()"
     pg.evaluate("mcml.pause(); mcml.setWait(false); mcml.setHands('both'); mcml.setLoop(1, 32); mcml.setRange('song')")
-    for bar, sec in ((1, (1, 8)), (8, (1, 8)), (9, (9, 16)), (17, (17, 24)), (24, (17, 24)), (25, (25, 32)), (32, (25, 32))):
+    for bar, sec in ((1, (1, 16)), (9, (1, 16)), (16, (1, 16)), (17, (17, 32)), (25, (17, 32)), (32, (17, 32))):
         pg.evaluate(f"mcml.seek({bar})")
         got = tuple(pg.evaluate(KEYS))
         check(got == song_range(*sec), f"loop 1-32, bar {bar}: song range = bars {sec[0]}-{sec[1]} {song_range(*sec)} (got {got})")
@@ -180,18 +180,24 @@ with sync_playwright() as p:
     check(pg.evaluate("!!document.querySelector(\"[data-midi='72'][data-probe='1']\")"), "moving inside the same section does not rebuild the keyboard")
     pg.evaluate("mcml.setLoop(17, 20)")
     got = tuple(pg.evaluate(KEYS))
-    check(got == song_range(17, 20), f"loop 17-20 (8 bars or fewer): song range = notes of the loop {song_range(17, 20)} (got {got})")
+    check(got == song_range(17, 20), f"loop 17-20 (16 bars or fewer): song range = notes of the loop {song_range(17, 20)} (got {got})")
     pg.evaluate("mcml.setLoop(5, 12)")
     got = tuple(pg.evaluate(KEYS))
-    check(got == song_range(5, 12), f"loop 5-12 (8 bars): song range = notes of the loop {song_range(5, 12)} (got {got})")
-    # crossing a section boundary while playing: loop 1-16 from bar 8 eighth 9 at 100%
-    pg.evaluate("mcml.setCountIn(false); mcml.setTempo(100); mcml.setLoop(1, 16); mcml.seek(8, 9); mcml.play()")
-    ok = wait_for(pg, "mcml.state().bar === 9", 4)
+    check(got == song_range(5, 12), f"loop 5-12: song range = notes of the loop {song_range(5, 12)} (got {got})")
+    pg.evaluate("mcml.setLoop(5, 20)")
+    got = tuple(pg.evaluate(KEYS))
+    check(got == song_range(5, 20), f"loop 5-20 (16 bars): song range = notes of the loop {song_range(5, 20)} (got {got})")
+    pg.evaluate("mcml.setLoop(1, 17)")
+    got = tuple(pg.evaluate(KEYS))
+    check(got == song_range(1, 16), f"loop 1-17 (17 bars), bar 1: song range = section 1-16 {song_range(1, 16)} (got {got})")
+    # crossing a section boundary while playing: loop 1-32 from bar 16 eighth 9 at 100%
+    pg.evaluate("mcml.setCountIn(false); mcml.setTempo(100); mcml.setLoop(1, 32); mcml.seek(16, 9); mcml.play()")
+    ok = wait_for(pg, "mcml.state().bar === 17", 4)
     time.sleep(0.3)
     got = tuple(pg.evaluate(KEYS))
     playing = pg.evaluate("mcml.state().playing")
     pg.evaluate("mcml.pause()")
-    check(ok and playing and got == song_range(9, 16), f"playing into bar 9: keyboard switches to bars 9-16 {song_range(9, 16)} and keeps playing (got {got}, playing {playing})")
+    check(ok and playing and got == song_range(17, 32), f"playing into bar 17: keyboard switches to bars 17-32 {song_range(17, 32)} and keeps playing (got {got}, playing {playing})")
     pg.evaluate("mcml.setRange('full')")
     got = tuple(pg.evaluate(KEYS))
     check(got == (36, 96), f"61 鍵 stays C2..C7 (got {got})")
