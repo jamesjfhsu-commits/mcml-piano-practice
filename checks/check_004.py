@@ -104,7 +104,7 @@ with sync_playwright() as p:
     check(pg.evaluate("mcml.state().bar") == 4, "setting a loop always moves to the loop's first bar")
     pg.evaluate("mcml.seek(2)")
     s = pg.evaluate("mcml.state()")
-    check(s["bar"] == 2 and s["loop"] == [1, 12], f"seeking outside the loop resets the loop to 1-12 (got bar {s['bar']}, loop {s['loop']})")
+    check(s["bar"] == 2 and s["loop"] == [1, 32], f"seeking outside the loop resets the loop to 1-32 (got bar {s['bar']}, loop {s['loop']})")
 
     # --- 4. sync offset ---
     check(pg.evaluate("mcml.state().syncMs") == 0, "sync defaults to 0 ms")

@@ -46,7 +46,7 @@ with sync_playwright() as p:
     pg.evaluate("mcml.setRange('full')")
     keys = pg.evaluate("[...document.querySelectorAll('[data-midi]')].map(e => +e.dataset.midi)")
     check(len(keys) == 61 and min(keys) == 36 and max(keys) == 96, f"full range = 61 keys C2..C7 (got {len(keys)} {min(keys) if keys else None}..{max(keys) if keys else None})")
-    pg.evaluate("mcml.setRange('song')")
+    pg.evaluate("mcml.setLoop(1, 12); mcml.setRange('song')")  # full score: song range follows the loop (bars 1-12 = F4..C7)
     keys = pg.evaluate("[...document.querySelectorAll('[data-midi]')].map(e => +e.dataset.midi)")
     check(keys and min(keys) <= 65 and max(keys) >= 96 and len(keys) < 61, f"song range covers F4..C7 with fewer keys (got {len(keys)})")
 

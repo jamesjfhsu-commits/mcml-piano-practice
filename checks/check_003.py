@@ -27,14 +27,16 @@ bars = {b["bar"]: b for b in data["bars"]}
 for n, b in bars.items():
     xs = b.get("onsets_x")
     bb = b["bbox"]
-    good = (isinstance(xs, list) and len(xs) == 12
+    good = (isinstance(xs, list) and len(xs) == b.get("eighths", 12)
             and all(isinstance(x, (int, float)) for x in xs)
             and all(bb["x0"] < x < bb["x1"] for x in xs)
             and all(a < c for a, c in zip(xs, xs[1:])))
-    check(good, f"bar {n}: onsets_x has 12 increasing values inside bbox ({xs if not good else 'ok'})")
+    check(good, f"bar {n}: onsets_x has one increasing value per eighth (12 or 8) inside bbox ({xs if not good else 'ok'})")
 
 # Glyph origins Claude measured in the PDF (left edge of the notehead); centre is ~3.5 pt to the right.
-MEASURED = {(1, 0): 181, (1, 3): 227, (2, 0): 376, (9, 3): 179, (9, 11): 320, (12, 0): 290}
+# Full score (2026-12-23): bar 12 moved to page 3; bars 17+ are 4/4 (8 eighths).
+MEASURED = {(1, 0): 181, (1, 3): 227, (2, 0): 376, (9, 3): 179, (9, 11): 320, (12, 0): 347,
+            (17, 0): 136, (20, 4): 463, (24, 7): 531}
 for (bar, on), x in MEASURED.items():
     got = bars[bar].get("onsets_x", [None] * 12)[on]
     check(got is not None and x - 1 <= got <= x + 9, f"bar {bar} onset {on} x near notehead at {x} pt (got {got})")
