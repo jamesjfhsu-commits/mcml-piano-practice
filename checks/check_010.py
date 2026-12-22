@@ -62,6 +62,20 @@ with sync_playwright() as p:
                 time.sleep(0.005)
             pg.evaluate(f"mcml.noteOn({m}, {t}); mcml.noteOff({m})")
 
+    # --- 0. nothing pressed -> no key shows the green "pressed" mark, also after many renders ---
+    PRESSED = "[...document.querySelectorAll('.key.pressed')].map(k => +k.dataset.midi)"
+    got = pg.evaluate(PRESSED)
+    check(got == [], f"fresh page: no key marked pressed (got {len(got)} keys)")
+    pg.evaluate("for (const b of [1, 5, 17, 24, 2, 3]) mcml.seek(b)")
+    got = pg.evaluate(PRESSED)
+    check(got == [], f"after several seeks: no key marked pressed (got {len(got)} keys)")
+    pg.evaluate("mcml.setRange('full'); mcml.seek(24, 6); mcml.noteOn(44)")
+    got = pg.evaluate(PRESSED)
+    check(got == [44], f"holding Ab2 at bar 24 onset 6 marks only key 44 (got {got})")
+    pg.evaluate("mcml.noteOff(44); mcml.seek(1); mcml.setRange('song')")
+    got = pg.evaluate(PRESSED)
+    check(got == [], f"after noteOff: no key marked pressed (got {got})")
+
     # --- 1. 32 bars everywhere ---
     s = pg.evaluate("mcml.state()")
     check(s["loop"] == [1, 32], f"default loop 1-32 (got {s['loop']})")
