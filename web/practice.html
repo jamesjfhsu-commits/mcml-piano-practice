@@ -141,16 +141,33 @@ function keyFor(m){
 }
 function setRange(value){
   range=value;
+  render();
+}
+let keyboardLow, keyboardHigh;
+function matchKeyboard(bar){
+  let low=36, high=96;
+  if(range==='song'){
+    const section=1+8*Math.floor((bar-1)/8);
+    const [first,last]=loop[1]-loop[0]<8 ? loop : [section,section+7];
+    const pitches=notes.filter(n=>n.bar>=first && n.bar<=last).map(n=>keyFor(n.midi));
+    if(pitches.length){
+      low=Math.min(...pitches);
+      high=Math.max(...pitches);
+      while(low%12!==0 && low%12!==5) low--;
+      while(high%12!==0 && high%12!==5) high++;
+    }
+  }
+  if(low===keyboardLow && high===keyboardHigh) return;
+  keyboardLow=low;
+  keyboardHigh=high;
   keys.clear();
   const root=$('keys');
   root.replaceChildren();
-  const pitches=notes.filter(n=>n.bar>=loop[0] && n.bar<=loop[1]).map(n=>Math.min(n.midi,keyFor(n.midi)));
-  const low=range==='full'?36:Math.max(36,12*Math.floor(Math.min(96,...pitches)/12));
-  root.classList.toggle('full',low===36);
+  root.classList.toggle('full',low===36 && high===96);
   const black=m=>[1,3,6,8,10].includes(m%12);
-  const width=100/Array.from({length:97-low},(_,i)=>i+low).filter(m=>!black(m)).length;
+  const width=100/Array.from({length:high-low+1},(_,i)=>i+low).filter(m=>!black(m)).length;
   let whites=0;
-  for(let m=low;m<=96;m++){
+  for(let m=low;m<=high;m++){
     const k=document.createElement('div');
     k.dataset.midi=m;
     k.className='key';
@@ -164,9 +181,9 @@ function setRange(value){
     root.append(k);
     keys.set(m,k);
   }
-  render();
 }
 function render(){
+  matchKeyboard(ticks[pos].bar);
   const {bar,onset,chord,beatEighths}=state();
   $('bar').textContent='第 '+bar+' 小節 / '+bars.length;
   $('chord').textContent=flat(chord);
@@ -434,7 +451,6 @@ function seek(bar,onset=0){
     pos=starts[bar-1]+onset;
     if(bar<loop[0] || bar>loop[1]){
       loop=[1,bars.length];
-      setRange(range);
     }
     fraction=0;
     fresh=stopped;
@@ -444,7 +460,6 @@ function setLoop(a,b){
   change(()=>{
     loop=[a,b];
     pos=starts[a-1];
-    setRange(range);
     fraction=0;
     fresh=!playing;
   });
