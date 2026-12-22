@@ -1,7 +1,7 @@
 # MCML piano practice (Merry Christmas Mr. Lawrence, trio piano part)
 
 Plan of record: `PROJECT.md` in the owner's private project notes (not in this repo).
-Scope now: the 12 bars of the existing trio score (arr. 張華桔) only. New score pages come later.
+Scope now: the piano part of the full trio score (arr. 張華桔), bars 1–32. Bars 33+ have no piano notes yet.
 
 ## Claude/Codex collaboration
 

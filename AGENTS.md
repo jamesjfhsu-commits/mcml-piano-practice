@@ -9,13 +9,14 @@ A private practice tool for the piano part of a trio arrangement of "Merry Chris
   It is a vector PDF exported from Sibelius 8.5; notation glyphs (Opus font) and staff lines can be read
   with PyMuPDF (`.venv/Scripts/python.exe`, `pymupdf` and `mido` are installed).
 - Never substitute another arrangement, a solo version or audio transcription for the score.
-- Keep the original key (5 flats), 12/8 time, dotted-quarter = 60, and the original bar numbers.
-- Hands follow the two piano staves (both are treble clef). Never split hands by middle C.
+- Keep the original key (5 flats), the original bar numbers and the meters: 12/8 in bars 1–16 (dotted quarter = 60), 4/4 from bar 17 (quarter = 90, the eighth note stays the same length).
+- Hands follow the two piano staves (RH treble; LH treble in bars 1–16, bass from bar 17). Never split hands by middle C.
 - Mark anything uncertain as uncertain; do not guess.
 
 ## Privacy
 
-- Never copy the score PDF, its page images or the teacher's videos into the exchange repo or any public place.
+- The arranger (張華桔) agreed on 2026-12-23 that the score may be public: this repo, its score crops (`output/score*/`) and pages are public.
+- The score PDF itself stays in gitignored `input/`. Never copy the teacher's videos into any repo or public place.
 - `input/` stays gitignored.
 
 ## Claude/Codex collaboration
