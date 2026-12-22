@@ -2,22 +2,42 @@
 
 Pitch@onset/duration in eighths. Dynamics show printed changes.
 
-| Bar | RH | LH | Chords | Dynamic |
-|---|---|---|---|---|
-| 1 | F6@0/1 Eb6@1/1 F6@2/1 Bb6@3/1 F6@4/1 Eb6@5/1 F6@6/1 Eb6@7/1 F6@8/1 Bb6@9/1 F6@10/1 Eb6@11/1 | Ab5@0/12 Db6@0/12 Bb5@0/12 Gb5@0/12 | Gbmaj7@0 | pp |
-| 2 | F6@0/1 Eb6@1/1 F6@2/1 Ab6@3/1 F6@4/1 Eb6@5/1 F6@6/1 Eb6@7/1 F6@8/1 Ab6@9/1 F6@10/1 Eb6@11/1 | Gb5@0/12 C6@0/12 Ab5@0/12 | Ab/Gb@0 | — |
-| 3 | Eb6@0/1 Db6@1/1 Eb6@2/1 Ab6@3/1 Eb6@4/1 Db6@5/1 Eb6@6/1 Db6@7/1 Eb6@8/1 Ab6@9/1 Eb6@10/1 Db6@11/1 | C6@0/12 Ab5@0/12 F5@0/12 | Fm7@0 | — |
-| 4 | Eb6@0/1 Db6@1/1 Eb6@2/1 Ab6@3/1 Eb6@4/1 Db6@5/1 C6@6/1 Bb5@7/1 C6@8/1 F6@9/1 C6@10/1 Bb5@11/1 | Ab5@0/6 F5@0/6 Bb4@0/6 F5@6/6 Db5@6/6 Ab4@6/6 | Bbm7@0 Db/Ab@6 | — |
-| 5 | F6@0/1 Eb6@1/1 F6@2/1 Bb6@3/1 F6@4/1 Eb6@5/1 F6@6/1 Eb6@7/1 F6@8/1 Bb6@9/1 F6@10/1 Eb6@11/1 | Ab5@0/12 Db6@0/12 Bb5@0/12 Gb5@0/12 | Gbmaj7@0 | pp |
-| 6 | F6@0/1 Eb6@1/1 F6@2/1 Ab6@3/1 F6@4/1 Eb6@5/1 F6@6/1 Eb6@7/1 F6@8/1 Ab6@9/1 F6@10/1 Eb6@11/1 | Gb5@0/12 C6@0/12 Ab5@0/12 | Ab/Gb@0 | — |
-| 7 | Eb6@0/1 Db6@1/1 Eb6@2/1 C7@3/3 Eb6@4/1 Db6@5/1 Ab6@6/3 Eb6@7/1 Db6@8/1 C7@9/3 Eb6@10/1 Db6@11/1 | C6@0/12 Ab5@0/12 F5@0/12 | Fm7@0 | — |
-| 8 | Eb6@0/1 Db6@1/1 Eb6@2/1 C7@3/3 Eb6@4/1 Db6@5/1 Ab6@6/3 Eb6@7/1 Db6@8/1 C7@9/3 Eb6@10/1 Db6@11/1 | Ab5@0/12 F5@0/12 Bb4@0/12 | Bbm7@0 | — |
-| 9 | F6@0/1 Eb6@1/1 F6@2/1 Bb6@3/1 F6@4/1 Eb6@5/1 F6@6/1 Eb6@7/1 F6@8/1 Bb6@9/1 F6@10/1 Eb6@11/1 | F5@0/12 Db5@0/12 Bb4@0/12 Gb4@0/12 Bb5@3/6 Bb5@9/3 | Gbmaj7@0 | p |
-| 10 | F6@0/1 Eb6@1/1 F6@2/1 Ab6@3/1 F6@4/1 Eb6@5/1 F6@6/1 Eb6@7/1 F6@8/1 Ab6@9/1 F6@10/1 Eb6@11/1 | Bb4@0/12 F5@0/12 C5@0/12 Gb4@0/12 Ab5@3/6 Ab5@9/3 | Ab/Gb@0 | — |
-| 11 | Eb6@0/1 Db6@1/1 Eb6@2/1 Ab6@3/1 Eb6@4/1 Db6@5/1 Eb6@6/1 Db6@7/1 Eb6@8/1 Ab6@9/1 Eb6@10/1 Db6@11/1 | Eb5@0/12 C5@0/12 Ab4@0/12 F4@0/12 Ab5@3/6 Ab5@9/3 | Fm7@0 | — |
-| 12 | Eb6@0/1 C6@0/1 Db6@1/1 Eb6@2/1 Ab6@3/1 Eb6@4/1 Db6@5/1 C6@6/1 Bb5@7/1 C6@8/1 F6@9/1 C6@10/1 Bb5@11/1 | Ab5@0/6 F5@0/6 Bb4@0/6 F5@6/6 Db5@6/6 Ab4@6/6 | Bbm7@0 Db/Ab@6 | — |
+| Bar | Time | RH | LH | Chords | Dynamic |
+|---|---|---|---|---|---|
+| 1 | 12/8 | F6@0/1 Eb6@1/1 F6@2/1 Bb6@3/1 F6@4/1 Eb6@5/1 F6@6/1 Eb6@7/1 F6@8/1 Bb6@9/1 F6@10/1 Eb6@11/1 | Ab5@0/12 Db6@0/12 Bb5@0/12 Gb5@0/12 | Gbmaj7@0 | pp |
+| 2 | 12/8 | F6@0/1 Eb6@1/1 F6@2/1 Ab6@3/1 F6@4/1 Eb6@5/1 F6@6/1 Eb6@7/1 F6@8/1 Ab6@9/1 F6@10/1 Eb6@11/1 | Gb5@0/12 C6@0/12 Ab5@0/12 | Ab/Gb@0 | — |
+| 3 | 12/8 | Eb6@0/1 Db6@1/1 Eb6@2/1 Ab6@3/1 Eb6@4/1 Db6@5/1 Eb6@6/1 Db6@7/1 Eb6@8/1 Ab6@9/1 Eb6@10/1 Db6@11/1 | C6@0/12 Ab5@0/12 F5@0/12 | Fm7@0 | — |
+| 4 | 12/8 | Eb6@0/1 Db6@1/1 Eb6@2/1 Ab6@3/1 Eb6@4/1 Db6@5/1 C6@6/1 Bb5@7/1 C6@8/1 F6@9/1 C6@10/1 Bb5@11/1 | Ab5@0/6 F5@0/6 Bb4@0/6 F5@6/6 Db5@6/6 Ab4@6/6 | Bbm7@0 Db/Ab@6 | — |
+| 5 | 12/8 | F6@0/1 Eb6@1/1 F6@2/1 Bb6@3/1 F6@4/1 Eb6@5/1 F6@6/1 Eb6@7/1 F6@8/1 Bb6@9/1 F6@10/1 Eb6@11/1 | Ab5@0/12 Db6@0/12 Bb5@0/12 Gb5@0/12 | Gbmaj7@0 | pp |
+| 6 | 12/8 | F6@0/1 Eb6@1/1 F6@2/1 Ab6@3/1 F6@4/1 Eb6@5/1 F6@6/1 Eb6@7/1 F6@8/1 Ab6@9/1 F6@10/1 Eb6@11/1 | Gb5@0/12 C6@0/12 Ab5@0/12 | Ab/Gb@0 | — |
+| 7 | 12/8 | Eb6@0/1 Db6@1/1 Eb6@2/1 C7@3/3 Eb6@4/1 Db6@5/1 Ab6@6/3 Eb6@7/1 Db6@8/1 C7@9/3 Eb6@10/1 Db6@11/1 | C6@0/12 Ab5@0/12 F5@0/12 | Fm7@0 | — |
+| 8 | 12/8 | Eb6@0/1 Db6@1/1 Eb6@2/1 C7@3/3 Eb6@4/1 Db6@5/1 Ab6@6/3 Eb6@7/1 Db6@8/1 C7@9/3 Eb6@10/1 Db6@11/1 | Ab5@0/12 F5@0/12 Bb4@0/12 | Bbm7@0 | — |
+| 9 | 12/8 | F6@0/1 Eb6@1/1 F6@2/1 Bb6@3/1 F6@4/1 Eb6@5/1 F6@6/1 Eb6@7/1 F6@8/1 Bb6@9/1 F6@10/1 Eb6@11/1 | F5@0/12 Db5@0/12 Bb4@0/12 Gb4@0/12 Bb5@3/6 Bb5@9/3 | Gbmaj7@0 | p |
+| 10 | 12/8 | F6@0/1 Eb6@1/1 F6@2/1 Ab6@3/1 F6@4/1 Eb6@5/1 F6@6/1 Eb6@7/1 F6@8/1 Ab6@9/1 F6@10/1 Eb6@11/1 | Bb4@0/12 F5@0/12 C5@0/12 Gb4@0/12 Ab5@3/6 Ab5@9/3 | Ab/Gb@0 | — |
+| 11 | 12/8 | Eb6@0/1 Db6@1/1 Eb6@2/1 Ab6@3/1 Eb6@4/1 Db6@5/1 Eb6@6/1 Db6@7/1 Eb6@8/1 Ab6@9/1 Eb6@10/1 Db6@11/1 | Eb5@0/12 C5@0/12 Ab4@0/12 F4@0/12 Ab5@3/6 Ab5@9/3 | Fm7@0 | — |
+| 12 | 12/8 | Eb6@0/1 C6@0/1 Db6@1/1 Eb6@2/1 Ab6@3/1 Eb6@4/1 Db6@5/1 C6@6/1 Bb5@7/1 C6@8/1 F6@9/1 C6@10/1 Bb5@11/1 | Ab5@0/6 F5@0/6 Bb4@0/6 F5@6/3 Db5@6/3 Ab4@6/3 Ab3@9/3 | Bbm7@0 Db/Ab@6 | — |
+| 13 | 12/8 | F5@0/1 Bb4@0/1 Eb5@1/1 F5@2/1 Bb5@3/1 F5@4/1 Eb5@5/1 F5@6/1 Eb5@7/1 F5@8/1 Bb5@9/1 F5@10/1 Eb5@11/1 | Ab4@0/12 Db4@0/12 Gb3@0/12 | Gbmaj9@0 | — |
+| 14 | 12/8 | F5@0/1 C5@0/1 Eb5@1/1 F5@2/1 Ab5@3/1 F5@4/1 Eb5@5/1 F5@6/1 Eb5@7/1 F5@8/1 Ab5@9/1 F5@10/1 Eb5@11/1 | Ab4@0/12 Eb4@0/12 C4@0/12 Gb3@0/12 | Ab/Gb@0 | — |
+| 15 | 12/8 | Eb5@0/1 Db5@1/1 Eb5@2/1 C6@3/3 Eb5@4/1 Db5@5/1 Ab5@6/3 Eb5@7/1 Db5@8/1 C6@9/3 Eb5@10/1 Db5@11/1 | Ab4@0/12 C4@0/12 F3@0/12 | Fm7@0 | — |
+| 16 | 12/8 | Eb5@0/1 Db5@1/1 Eb5@2/1 C6@3/3 Eb5@4/1 Db5@5/1 Ab5@6/3 Eb5@7/1 Db5@8/1 C6@9/3 | Ab4@0/12 F4@0/12 Bb3@0/12 |  | — |
+| 17 | 4/4 | Eb4@0/7 Bb3@0/7 Bb3@7/1 | Ab3@0/5 Db3@0/5 Gb2@0/5 Db3@5/1 Ab3@6/2 | Gb6@0 | p |
+| 18 | 4/4 | Eb4@0/8 Bb3@0/8 | Gb3@0/8 Ab2@0/8 | Ab9@0 | — |
+| 19 | 4/4 | Eb4@0/7 Ab3@0/7 Ab3@7/1 | F3@0/5 Bb2@0/5 Bb2@5/1 F3@6/2 | Bbm7@0 | — |
+| 20 | 4/4 | Ab4@0/4 Eb4@0/4 Bb3@0/4 C5@4/1 F4@4/1 C4@4/1 Ab4@5/1 F4@6/2 | ~F3@0/3 Bb2@3/1 F3@4/4 Ab2@4/4 | Fm/Ab@4 | — |
+| 21 | 4/4 | Eb4@0/3 Bb3@0/3 Bb3@3/1 Bb4@4/3 Eb4@4/3 Eb4@7/1 | Gb2@0/1 Db3@1/1 Ab3@2/3 Db3@5/1 Ab3@6/2 | Gb6@0 | — |
+| 22 | 4/4 | Eb4@0/2 Bb3@0/2 Eb4@2/1 Bb3@2/1 F4@3/1 C4@3/1 Eb5@4/1 Bb4@4/1 F5@5/1 C5@5/1 Ab5@6/2 Eb5@6/2 | Gb3@0/8 Ab2@0/8 | Ab9@0 | — |
+| 23 | 4/4 | Eb4@0/1 Bb3@0/1 Ab3@1/1 Bb3@2/1 Eb4@3/1 Ab4@4/3 Eb5@4/3 Bb4@4/3 Db5@7/1 | Bb2@0/4 F4@4/4 Bb3@4/4 | Bbm7@0 | — |
+| 24 | 4/4 | C5@0/1 Db5@1/1 C5@2/1 F4@3/1 Eb4@4/1 Db4@5/1 C4@6/1 F3@7/1 | F4@0/4 Ab3@0/4 F3@4/2 Ab2@4/2 Ab1@6/2 | Fm/Ab@4 | — |
+| 25 | 4/4 | Eb4@0/2 Ab3@0/2 Bb3@0/2 Eb6@2/1 Eb5@2/1 Bb5@3/1 Bb4@3/1 Eb6@4/4 Eb5@4/4 | Db3@0/8 Gb2@0/8 |  | — |
+| 26 | 4/4 | Eb4@0/2 Bb3@0/2 Eb5@2/1 Bb4@2/1 F5@3/1 C5@3/1 Eb5@4/1 Bb4@4/1 F5@5/1 C5@5/1 Ab5@6/2 Eb5@6/2 | Gb3@0/8 Ab2@0/8 |  | — |
+| 27 | 4/4 | Eb5@0/1 Ab4@0/1 F4@0/1 F5@1/1 Eb5@2/2 Db5@4/2 F4@4/2 C5@6/1 Ab4@7/1 | Ab3@0/3 Bb2@0/3 Bb3@3/5 |  | — |
+| 28 | 4/4 | F4@0/2 Db5@2/2 Db4@2/2 C5@4/1 C4@4/1 Ab4@5/1 F4@6/2 | F3@1/1 Bb3@2/2 F3@4/4 Ab2@4/4 |  | — |
+| 29 | 4/4 | Eb5@0/1 Eb4@0/1 F5@1/1 F4@1/1 Eb5@2/1 Eb4@2/1 Bb4@3/1 Bb3@3/1 Eb5@4/3 Eb4@4/3 Ab4@7/1 Eb4@7/1 | Ab3@0/5 Db3@0/5 Gb2@0/5 Db3@5/1 Ab3@6/2 |  | — |
+| 30 | 4/4 | Eb4@0/2 Bb3@0/2 Eb5@2/1 Eb4@2/1 F5@3/1 F4@3/1 Eb5@4/1 Eb4@4/1 F5@5/1 F4@5/1 Ab5@6/2 Ab4@6/2 | Gb3@0/8 Ab2@0/8 |  | — |
+| 31 | 4/4 | Eb4@0/2 Bb3@0/2 Eb5@2/1 Eb4@2/1 Db5@3/1 Db4@3/1 Bb4@4/2 Bb3@4/2 Ab5@6/1 Ab4@6/1 F5@7/1 F4@7/1 | Ab3@0/5 Bb2@0/5 Ab3@5/3 |  | — |
+| 32 | 4/4 | Eb5@0/2 Eb4@0/2 Db5@2/2 Db4@2/2 C5@4/2 C4@4/2 F4@6/2 | ~Ab3@0/1 Ab3@1/2 Bb2@3/1 Ab2@4/1 F3@5/3 |  | — |
 
 ## Uncertain items
 
-- Bars 7 and 8 RH at 3, 6 and 9 have side-by-side unisons. The left head has a beamed down stem and the right head has an up stem and an OpusSpecialStd ™ dot. JSON and MIDI retain one dotted quarter (voice 2). MusicXML shows both voices with an implicit opening rest made explicit.
-- Adjacent whole heads can share dot positions. The OpusSpecialStd ™ column applies to the chord as a unit, consistent with the bar total.
+- Confirm with James whether the eighth stays constant at bar 17. Playback maintains the initial tempo.
+- A tilde marks a held continuation. Doubled RH unisons in bars 7, 8, 15 and 16 are shown once using the sustained voice.
